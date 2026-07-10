@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Byakugou - Portal Inicial</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent-tsunade: #e11d48;
+            --accent-sakura: #059669;
+            --accent-blue: #2563eb;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .portal-container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .portal-welcome {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-top: -10px;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* Grid Principal de Botões */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Botão de Localização ocupando a largura total abaixo */
+        .full-width-grid {
+            margin-top: 20px;
+        }
+
+        .portal-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .portal-btn span {
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        /* Estilizações individuais baseadas na identidade dos botões */
+        .btn-presencial {
+            background-color: #f0fdf4;
+            color: var(--accent-sakura);
+            border-color: #bbf7d0;
+        }
+        .btn-presencial:hover {
+            background-color: var(--accent-sakura);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(5, 150, 105, 0.2);
+        }
+
+        .btn-virtual {
+            background-color: #eff6ff;
+            color: var(--accent-blue);
+            border-color: #bfdbfe;
+        }
+        .btn-virtual:hover {
+            background-color: var(--accent-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-tsunade {
+            background-color: #fff5f5;
+            color: var(--accent-tsunade);
+            border-color: #fecdd3;
+        }
+        .btn-tsunade:hover {
+            background-color: var(--accent-tsunade);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(225, 29, 72, 0.2);
+        }
+
+        .btn-sakura {
+            background-color: #faf5ff;
+            color: #8b5cf6;
+            border-color: #e9d5ff;
+        }
+        .btn-sakura:hover {
+            background-color: #8b5cf6;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-mapa {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            width: 100%;
+        }
+        .btn-mapa:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(15, 23, 42, 0.2);
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="portal-container">
+    <!-- Logotipo Corporativo -->
+    <div class="logo-container">
+        <img src="https://lh3.googleusercontent.com/pw/AP1GczMyBG9phbbGh4ag8J_v8YKIa6vPkm8VZnQTNQs9X1FpSJi3IDyOY3yEC1d409h0MNfnks1M4xJ61ZN8-SounHvN9lhXTgSDkl_XAUupqX7ccv76x8iV_NcRTV2XsgiAV-EVy8ywRx4JUEPuNy0zurSd=w1254-h684-s-no-gm?authuser=0" alt="Clínica Byakugou" class="logo-img">
+    </div>
+    
+    <div class="portal-welcome">
+        Selecione o serviço ou canal de atendimento desejado para iniciar seu protocolo de saúde.
+    </div>
+
+    <!-- Grid de Navegação Principal -->
+    <div class="menu-grid">
+        <a href="presencial.html" class="portal-btn btn-presencial">
+            ATENDIMENTO PRESENCIAL
+            <span>Painel de chamadas e triagem física</span>
+        </a>
+
+        <a href="virtual.html" class="portal-btn btn-virtual">
+            ATENDIMENTO VIRTUAL
+            <span>Triagem inteligente por Chatbot</span>
+        </a>
+
+        <a href="https://naruto.fandom.com/pt-br/wiki/Tsunade" class="portal-btn btn-tsunade">
+            DRa. TSUNADE
+            <span>Biografia e Especialidades da Diretora Clínica</span>
+        </a>
+
+        <a href="https://naruto.fandom.com/pt-br/wiki/Sakura_Haruno" class="portal-btn btn-sakura">
+            DRa. SAKURA
+            <span>Perfil Profissional e Linha de Pesquisa Médica</span>
+        </a>
+    </div>
+
+    <!-- Botão de Infraestrutura Externa -->
+    <div class="full-width-grid">
+        <a href="https://www.google.com/maps/search/?api=1&query=Mayo+Clinic+Rochester+MN" target="_blank" class="portal-btn btn-mapa">
+            📍 COMO CHEGAR
+            <span>Unidade de Referência Global (Mayo Clinic - Principal Hospital do Mundo)</span>
+        </a>
+    </div>
+
+    <div class="footer-note">
+        SISTEMA DE INTEGRAÇÃO CLÍNICA BYAKUGOU © 2026 • TODOS OS DIREITOS RESERVADOS
+    </div>
+</div>
+
+</body>
+</html>
