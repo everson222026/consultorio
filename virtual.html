@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clínica Byakugou - Inteligência Médica e Orientação</title>
+    <title>Clínica Byakugou & Farmácia do Dr. Chopper</title>
     <style>
         :root {
             --primary: #1e293b;
@@ -11,11 +11,31 @@
             --accent-blue: #2563eb;
             --accent-green: #059669;
             --accent-orange: #d97706;
+            --accent-pink: #ec4899;
             --bg-main: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
+            --input-bg: #f8fafc;
+            --message-bot-bg: #f1f5f9;
+        }
+
+        /* Variáveis para o Modo Escuro */
+        [data-theme="dark"] {
+            --primary: #38bdf8;
+            --primary-light: #7dd3fc;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-orange: #fbbf24;
+            --accent-pink: #f472b6;
+            --bg-main: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
+            --message-bot-bg: #334155;
         }
 
         body {
@@ -23,20 +43,85 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             margin: 0;
-            padding: 40px 20px;
+            padding: 20px;
             display: flex;
-            justify-content: center;
-            height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Barra de Navegação Superior */
+        .navbar {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
             box-sizing: border-box;
         }
 
-        .dashboard {
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .nav-btn.pharmacy-btn.active {
+            background: var(--accent-pink);
+            color: white;
+        }
+
+        .btn-theme {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        /* Estrutura das Páginas */
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .page.active {
             display: grid;
+        }
+
+        /* Design do Dashboard Clínico */
+        .dashboard {
             grid-template-columns: 1fr 420px;
             gap: 40px;
-            max-width: 1200px;
-            width: 100%;
-            height: calc(100vh - 80px);
+            height: calc(100vh - 140px);
         }
 
         .main-panel {
@@ -47,6 +132,8 @@
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            height: 100%;
+            box-sizing: border-box;
         }
 
         .logo-container {
@@ -58,12 +145,11 @@
 
         .logo-img {
             width: 100%;
-            max-width: 380px;
+            max-width: 320px;
             height: auto;
             object-fit: contain;
         }
 
-        /* Área do Chat */
         .chat-container {
             flex-grow: 1;
             overflow-y: auto;
@@ -90,7 +176,7 @@
         }
 
         .message.bot {
-            background-color: #f1f5f9;
+            background-color: var(--message-bot-bg);
             color: var(--text-main);
             align-self: flex-start;
             border-bottom-left-radius: 4px;
@@ -98,7 +184,7 @@
         }
 
         .message.user {
-            background-color: var(--primary);
+            background-color: var(--accent-blue);
             color: white;
             align-self: flex-end;
             border-bottom-right-radius: 4px;
@@ -119,62 +205,53 @@
             font-size: 15px;
             box-sizing: border-box;
             transition: all 0.2s;
-            background: #f8fafc;
+            background: var(--input-bg);
+            color: var(--text-main);
         }
 
         .input-chat:focus {
             outline: none;
             border-color: var(--primary-light);
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.1);
         }
 
         .btn-send {
             padding: 0 24px;
-            background: var(--primary);
+            background: var(--accent-blue);
             color: white;
             border: none;
             border-radius: 12px;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
-        .btn-send:hover {
-            background: var(--primary-light);
-        }
-
-        /* Painel Lateral de Resultados */
         .side-panel {
             display: flex;
             flex-direction: column;
             gap: 20px;
+            height: 100%;
+            overflow-y: auto;
         }
 
-        .card-status {
+        .card-status, .calc-card {
             background: var(--card-bg);
             padding: 24px;
             border-radius: 24px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
         }
 
-        .card-status h3 {
+        .card-status h3, .calc-card h3, .pharmacy-header h2, .cart-card h3 {
             margin-top: 0;
             margin-bottom: 15px;
             font-size: 18px;
-            color: var(--primary);
-            border-bottom: 2px solid #f1f5f9;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border);
             padding-bottom: 10px;
         }
 
         .info-box {
-            background: #f8fafc;
+            background: var(--input-bg);
             padding: 14px;
             border-radius: 10px;
             border: 1px solid var(--border);
@@ -184,7 +261,7 @@
 
         .info-box strong {
             display: block;
-            color: var(--primary-light);
+            color: var(--accent-blue);
             margin-bottom: 4px;
             font-size: 13px;
             text-transform: uppercase;
@@ -197,20 +274,26 @@
             border-radius: 6px;
             font-weight: bold;
             font-size: 15px;
-            background: #e2e8f0;
-            color: var(--primary);
+            background: var(--border);
+            color: var(--text-main);
             margin-top: 5px;
         }
 
         .tag-doenca.detectada {
-            background: #eff6ff;
+            background: rgba(37, 99, 235, 0.1);
             color: var(--accent-blue);
-            border: 1px solid #bfdbfe;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .btn-google {
             width: 100%;
-            padding: 14px;
+            padding: 12px;
             background: #ea4335;
             color: white;
             border: none;
@@ -221,34 +304,302 @@
             text-decoration: none;
             text-align: center;
             box-sizing: border-box;
-            margin-top: auto;
-            transition: opacity 0.2s;
             display: none;
         }
 
-        .btn-google:hover {
-            opacity: 0.9;
+        .btn-download {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            box-sizing: border-box;
+            display: none;
         }
 
         .placeholder-text {
             text-align: center;
             color: var(--text-muted);
             font-style: italic;
-            margin: auto 0;
+            margin: 20px 0;
             font-size: 14px;
         }
 
         .results-content {
             display: none;
             flex-direction: column;
-            height: 100%;
+        }
+
+        .calc-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .input-calc {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        [data-theme="dark"] .btn-calc { color: #0f172a; }
+
+        .calc-result {
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* 🌸 DESIGN DA ABA DA FARMÁCIA (DR. CHOPPER) 🌸 */
+        .pharmacy-container {
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+        }
+
+        .pharmacy-main {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .pharmacy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            background: var(--input-bg);
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .pharmacy-brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-pink);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chopper-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-pink);
+            background: white;
+        }
+
+        .pharmacy-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--accent-pink);
+            color: white;
+            border-color: var(--accent-pink);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: white;
+            margin-bottom: 12px;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .product-badge {
+            align-self: flex-start;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(236, 72, 153, 0.1);
+            color: var(--accent-pink);
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0 0 6px 0;
+            color: var(--text-main);
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0 0 15px 0;
+            line-height: 1.4;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .btn-add-cart {
+            background: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Carrinho de Compras */
+        .cart-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .cart-item-info strong {
+            display: block;
+            color: var(--text-main);
+        }
+
+        .cart-item-info span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .btn-remove {
+            background: transparent;
+            color: #ea4335;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            border-top: 2px dashed var(--border);
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
         }
     </style>
 </head>
-<body>
+<body data-theme="light">
 
-<div class="dashboard">
-    <!-- Painel do Chatbot -->
+<!-- Barra de Menu SPA -->
+<div class="navbar">
+    <div class="nav-links">
+        <button class="nav-btn active" onclick="switchPage('clinica', this)">🏥 Central Médica</button>
+        <button class="nav-btn pharmacy-btn" onclick="switchPage('farmacia', this)">🌸 Farmácia do Dr. Chopper</button>
+    </div>
+    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Modo Escuro</button>
+</div>
+
+<!-- ================= PÁGINA 1: CLÍNICA MÉDICA ================= -->
+<div id="page-clinica" class="page dashboard active">
     <div class="main-panel">
         <div class="logo-container">
             <img src="https://lh3.googleusercontent.com/pw/AP1GczMyBG9phbbGh4ag8J_v8YKIa6vPkm8VZnQTNQs9X1FpSJi3IDyOY3yEC1d409h0MNfnks1M4xJ61ZN8-SounHvN9lhXTgSDkl_XAUupqX7ccv76x8iV_NcRTV2XsgiAV-EVy8ywRx4JUEPuNy0zurSd=w1254-h684-s-no-gm?authuser=0" alt="Clínica Byakugou" class="logo-img">
@@ -262,113 +613,151 @@
         </div>
     </div>
 
-    <!-- Painel de Resultados (Integração de Sintomas) -->
     <div class="side-panel">
         <div class="card-status">
             <h3>Central de Diagnósticos Byakugou</h3>
-            
             <div id="placeholderLateral" class="placeholder-text">
-                 Inicie a interação com a assistente para processar os sintomas e liberar as diretrizes de prevenção e tratamento nesta área.
+                 Inicie a interação com a assistente para processar os sintomas e liberar as diretrizes nesta área.
             </div>
-
             <div id="conteudoResultado" class="results-content">
                 <div class="info-box">
                     <strong>Patologia Mapeada</strong>
                     <div id="resudoDoenca" class="tag-doenca detectada">Processando análise...</div>
                 </div>
-
                 <div class="info-box">
                     <strong>🛡️ Protocolo de Prevenção</strong>
                     <span id="resumoPrevencao">--</span>
                 </div>
-
                 <div class="info-box">
                     <strong>💊 Terapêutica / Busca de Cura</strong>
                     <span id="resumoCura">--</span>
                 </div>
-
-                <div class="info-box" style="background: #f0fdf4; border-color: #bbf7d0;">
-                    <strong>🔬 Protocolo Informativo Byakugou</strong>
-                    <span style="color: var(--accent-green); font-size: 13px;">Este sistema utiliza triagem algorítmica para fins preliminares de orientação. Prossiga para uma consulta presencial.</span>
+                <div class="action-buttons">
+                    <a id="btnGoogleReal" href="#" target="_blank" class="btn-google">🔍 Pesquisar no Google</a>
+                    <button id="btnDownloadRelatorio" class="btn-download" onclick="baixarRelatorio()">📥 Baixar Relatório</button>
                 </div>
-
-                <a id="btnGoogleReal" href="#" target="_blank" class="btn-google">🔍 Pesquisar Sintomas no Google</a>
             </div>
+        </div>
+
+        <div class="calc-card">
+            <h3>Calculadora de Dosagem Rápida</h3>
+            <div class="calc-group">
+                <input type="number" id="pesoPaciente" class="input-calc" placeholder="Peso (kg)">
+                <input type="number" id="mgPorKg" class="input-calc" placeholder="Dose (mg/kg)">
+            </div>
+            <button class="btn-calc" onclick="calcularDosagem()">Calcular Volume Recomendado</button>
+            <div class="calc-result" id="resultadoDosagem">Insira os dados médicos para calcular.</div>
         </div>
     </div>
 </div>
 
-<script>
-    let fluxoEstado = 0; // 0 = Nome, 1 = Sintomas, 2 = Concluído
-    let nomePaciente = "";
+<!-- ================= PÁGINA 2: FARMÁCIA VIRTUAL ================= -->
+<div id="page-farmacia" class="page pharmacy-container">
+    <div class="pharmacy-main">
+        <div class="pharmacy-header">
+            <div class="pharmacy-brand">
+                <!-- Imagem do Chopper customizada pelo link informado -->
+                <img src="https://tse1.mm.bing.net/th/id/OIP.Zl9YHLGJkYQU-bFNbgADYQHaNK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dr. Chopper Avatar" class="chopper-avatar">
+                <div>
+                    <div>🌸 Tony Tony Chopper - Point Médico</div>
+                    <span style="font-size: 13px; color: var(--text-muted); font-weight: normal;">"Não existe doença no mundo que não possa ser curada!"</span>
+                </div>
+            </div>
+        </div>
 
-    // Base de Conhecimento Interna da Clínica
+        <!-- Filtros Dinâmicos -->
+        <div class="pharmacy-filters">
+            <button class="filter-btn active" onclick="filterPharmacy('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="filterPharmacy('remedios', this)">Ervas & Remédios</button>
+            <button class="filter-btn" onclick="filterPharmacy('suplementos', this)">Suplementos Piratas</button>
+            <button class="filter-btn" onclick="filterPharmacy('especial', this)">Fórmulas Exclusivas</button>
+        </div>
+
+        <!-- Grade de Produtos -->
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Carrinho Lateral -->
+    <div class="cart-card">
+        <h3>🎒 Bolsa de Medicina do Chopper</h3>
+        <div class="cart-items" id="cartItems">
+            <div class="placeholder-text" style="margin: 40px 0;">Sua bolsa está vazia.</div>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">฿ 0</span>
+        </div>
+        <button class="btn-checkout" onclick="checkoutCart()">Finalizar Pedido com os Mugiwaras</button>
+    </div>
+</div>
+
+<script>
+    let fluxoEstado = 0; 
+    let nomePaciente = "";
+    let sintomasRelatados = "";
+    let patologiaIdentificada = "";
+    let carrinho = [];
+
+    // Catálogo Atualizado com os links fornecidos
+    const catalogoProdutos = [
+        { id: 1, nome: "Rumble Ball (Edição Limitada)", preco: 5000, cat: "especial", img: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=300&auto=format&fit=crop&q=80", desc: "Desbloqueia transformações e pontos de força celular avançados. Use com moderação sob supervisão." },
+        { id: 2, nome: "Algodão Doce Cicatrizante", preco: 150, cat: "suplementos", img: "https://tse3.mm.bing.net/th/id/OIP.C3Evbl7BieHpefOLhHHrGgHaIl?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Açúcar medicinal de rápida absorção para recuperação imediata de energia pós-combate." },
+        { id: 3, nome: "Pomada de Ervas de Torino", preco: 450, cat: "remedios", img: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&auto=format&fit=crop&q=80", desc: "Extraído das plantas raras do Reino de Torino. Perfeito para regeneração celular acelerada." },
+        { id: 4, nome: "Xarope Antibacteriano Amiudake", preco: 850, cat: "remedios", img: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=300&auto=format&fit=crop&q=80", desc: "Fórmula purificada baseada em fungos raros de Drum. Combate infecções e febres severas." },
+        { id: 5, nome: "Pílula de Energia do Monstro", preco: 3200, cat: "especial", img: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=300&auto=format&fit=crop&q=80", desc: "Potencializador imunológico focado na reconstitution muscular e fadiga crônica extrema." },
+        { id: 6, nome: "Chá de Raiz Restauradora", preco: 250, cat: "suplementos", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300&auto=format&fit=crop&q=80", desc: "Infusão calmante ideal para reduzir quadros de pânico, ansiedade e palpitações de estresse." }
+    ];
+
     const bancoDoencas = [
-        {
-            chaves: ["dengue", "mosquito", "atras do olho", "manchas vermelhas", "dor no corpo", "dor nas articulacoes", "articulacoes"],
-            nome: "Dengue / Arbovirose",
-            prevencao: "Eliminação sistemática de reservatórios de água limpa e parada. Uso contínuo de repelentes tópicos com eficácia comprovada e instalação de barreiras físicas (telas).",
-            cura: "Tratamento focado no manejo sintomático: hidratação endovenosa ou oral vigorosa e repouso estrito. Contraindicado o uso de salicilatos (AAS/Aspirina) devido ao alto risco hemorrágico."
-        },
-        {
-            chaves: ["gripe", "resfriado", "tosse", "espirro", "garganta", "coriza", "febre", "calafrios", "mal estar", "mal-estar"],
-            nome: "Síndrome Gripal / Resfriado Comum",
-            prevencao: "Higienização frequente das mãos com antissépticos, manutenção de ambientes com circulação de ar ativa e atualização anual do esquema vacinal.",
-            cura: "Apoio clínico com analgesia e antitérmicos para controle térmico. Aumento substancial da ingestão de líquidos e repouso para restauração do sistema imunitário."
-        },
-        {
-            chaves: ["dor de cabeca", "dor de cabeça", "enxaqueca", "cefaleia", "sensibilidade a luz", "tontura"],
-            nome: "Cefaleia Vascular / Enxaqueca Crônica",
-            prevencao: "Manter uma rotina estável de sono, evitar jejum prolongado, monitorar consumo de alimentos gatilho (como cafeína em excesso) e gerenciar níveis de estresse.",
-            cura: "Administração de analgésicos específicos ou triptanos sob estrita recomendação médica. Repouso prolongado em ambiente completamente escuro e silencioso."
-        },
-        {
-            chaves: ["estresse", "ansiedade", "coracao acelerado", "nervoso", "panico", "pânico"],
-            nome: "Quadro Agudo de Ansiedade / Estresse Ocupacional",
-            prevencao: "Intervenções de manejo de estresse, regulação do ciclo circadiano (sono), exercícios físicos aeróbicos recorrentes e pausas ergonômicas.",
-            cura: "Abordagem multiprofissional envolvendo psicoterapia cognitiva, exercícios dirigidos de modulação respiratória durante picos agudos e avaliação neuroclínica se necessário."
-        },
-        {
-            chaves: ["barriga", "diarreia", "voma", "enjoo", "comida", "estomago", "cólica intestinal"],
-            nome: "Gastroenterite Clínica / Infecção Intestinal",
-            prevencao: "Rigor no controle de qualidade de alimentos, higienização rigorosa pré-consumo e utilização exclusiva de água potável filtrada ou fervida.",
-            cura: "Prevenção imediata da desidratação por meio de soluções de reidratação oral (soro de farmácia). Dieta de transição restritiva a elementos de fácil absorção."
-        }
+        { chaves: ["dengue", "mosquito", "atras do olho", "manchas vermelhas", "dor no corpo"], nome: "Dengue / Arbovirose", prevencao: "Eliminação de reservatórios de água. Uso contínuo de repelentes.", cura: "Hidratação oral vigorosa e repouso estrito. Evitar salicilatos (AAS)." },
+        { chaves: ["gripe", "resfriado", "tosse", "espirro", "garganta"], nome: "Síndrome Gripal / Resfriado Comum", prevencao: "Higienização das mãos, ambientes arejados e vacinação anual.", cura: "Controle térmico com antitérmicos e hidratação constante." },
+        { chaves: ["dor de cabeca", "enxaqueca", "cefaleia"], nome: "Cefaleia Vascular / Enxaqueca Crônica", prevencao: "Rotina estável de sono, evitar jejum prolongado.", cura: "Analgésicos específicos e repouso em ambiente escuro." }
     ];
 
     window.onload = function() {
+        const savedTheme = localStorage.getItem('byakugou_theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeBtn').innerText = savedTheme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+
         adicionarMensagemBot("Olá! Bem-vindo à plataforma de triagem digital automatizada da **Clínica Byakugou**.");
-        setTimeout(() => {
-            adicionarMensagemBot("Para iniciarmos o mapeamento clínico de sintomas, por favor, informe o seu **nome completo**.");
-        }, 600);
+        setTimeout(() => { adicionarMensagemBot("Para iniciarmos, por favor, informe o seu **nome completo**."); }, 600);
+        
+        renderProducts('todos');
     };
 
-    function handleKeyPress(event) {
-        if (event.key === 'Enter') enviarMensagem();
+    function switchPage(pageId, btn) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`page-${pageId}`).classList.add('active');
+        btn.classList.add('active');
     }
 
+    function toggleTheme() {
+        const currentTheme = document.body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('byakugou_theme', newTheme);
+        document.getElementById('themeBtn').innerText = newTheme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+    }
+
+    /* CHAT & TRIAGEM */
+    function handleKeyPress(event) { if (event.key === 'Enter') enviarMensagem(); }
     function enviarMensagem() {
         const input = document.getElementById('userInput');
         const texto = input.value.trim();
         if (!texto) return;
-
         adicionarMensagemUsuario(texto);
         input.value = '';
-
-        setTimeout(() => {
-            processarIA(texto);
-        }, 500);
+        setTimeout(() => { processarIA(texto); }, 500);
     }
-
     function adicionarMensagemBot(texto) {
         const chatBox = document.getElementById('chatBox');
         const div = document.createElement('div');
         div.className = 'message bot';
-        div.innerHTML = texto.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        div.innerHTML = texto.replace(/\*\*(.*?)\*\"/g, '<strong>$1</strong>');
         chatBox.appendChild(div);
         chatBox.scrollTop = chatBox.scrollHeight;
     }
-
     function adicionarMensagemUsuario(texto) {
         const chatBox = document.getElementById('chatBox');
         const div = document.createElement('div');
@@ -377,56 +766,135 @@
         chatBox.appendChild(div);
         chatBox.scrollTop = chatBox.scrollHeight;
     }
-
     function processarIA(texto) {
         if (fluxoEstado === 0) {
             nomePaciente = texto;
             fluxoEstado = 1;
-            adicionarMensagemBot(`Confirmado, **${texto}**. O sistema de inteligência da Clínica Byakugou está ativo. Descreva em detalhes: **quais sintomas ou desconfortos corporais você apresenta?**`);
+            adicionarMensagemBot(`Confirmado, **${texto}**. Descreva em detalhes: **quais sintomas você apresenta?**`);
         } else if (fluxoEstado === 1) {
+            sintomasRelatados = texto;
             analisarSintomas(texto);
         }
     }
-
     function analisarSintomas(textoUsuario) {
         const textoMin = textoUsuario.toLowerCase();
         let doencaEncontrada = null;
-
-        // Procura palavras-chave na entrada do usuário
         for (let d of bancoDoencas) {
-            if (d.chaves.some(chave => textoMin.includes(chave))) {
-                doencaEncontrada = d;
-                break;
-            }
+            if (d.chaves.some(chave => textoMin.includes(chave))) { doencaEncontrada = d; break; }
         }
-
         document.getElementById('placeholderLateral').style.display = 'none';
         document.getElementById('conteudoResultado').style.display = 'flex';
 
         if (doencaEncontrada) {
+            patologiaIdentificada = doencaEncontrada.nome;
             document.getElementById('resudoDoenca').innerText = doencaEncontrada.nome;
             document.getElementById('resumoPrevencao').innerText = doencaEncontrada.prevencao;
             document.getElementById('resumoCura').innerText = doencaEncontrada.cura;
-
-            adicionarMensagemBot(`Análise algorítmica concluída, **${nomePaciente}**! Identificamos correlações clínicas compatíveis com **${doencaEncontrada.nome}**.`);
-            adicionarMensagemBot("As diretrizes médicas oficiais sobre **Prevenção** e **Terapêutica** foram liberadas na Central de Diagnósticos à direita.");
+            adicionarMensagemBot(`Análise concluída, **${nomePaciente}**! Identificamos correlações com **${doencaEncontrada.nome}**.`);
         } else {
-            document.getElementById('resudoDoenca').innerText = "Sintomatologia Não Catalogada";
-            document.getElementById('resumoPrevencao').innerText = "Adote isolamento preventivo, higienização rigorosa e monitore a temperatura corporal.";
-            document.getElementById('resumoCura').innerText = "Padrão molecular não identificado em nosso banco de dados imediato. Recomenda-se repouso clínico.";
-
-            adicionarMensagemBot(`Entendido, **${nomePaciente}**. Nossos parâmetros clínicos atuais não detectaram uma assinatura exata para este relato específico.`);
-            adicionarMensagemBot("Para sua segurança, configuramos uma varredura externa de prontuários. Você pode expandir a busca usando o botão integrado.");
+            patologiaIdentificada = "Sintomatologia Não Catalogada";
+            document.getElementById('resudoDoenca').innerText = "Não Catalogada";
+            document.getElementById('resumoPrevencao').innerText = "Monitore sua temperatura e faça repouso preventivo.";
+            document.getElementById('resumoCura').innerText = "Padrão não identificado no banco de dados fixo.";
+            adicionarMensagemBot(`Entendido, **${nomePaciente}**. Parâmetros não detectaram uma assinatura correspondente.`);
         }
-
-        // Monta o link de pesquisa dinâmica no Google baseado no que o paciente digitou
-        const btnGoogle = document.getElementById('btnGoogleReal');
-        btnGoogle.href = `https://www.google.com/search?q=sintomas+prevenção+e+cura+de+${encodeURIComponent(textoUsuario)}`;
-        btnGoogle.style.display = 'block';
-
-        fluxoEstado = 2; 
+        document.getElementById('btnGoogleReal').href = `https://www.google.com/search?q=sintomas+${encodeURIComponent(textoUsuario)}`;
+        document.getElementById('btnGoogleReal').style.display = 'block';
+        document.getElementById('btnDownloadRelatorio').style.display = 'block';
+        fluxoEstado = 2;
         document.getElementById('userInput').disabled = true;
-        document.getElementById('userInput').placeholder = "Protocolo finalizado.";
+    }
+
+    function calcularDosagem() {
+        const peso = parseFloat(document.getElementById('pesoPaciente').value);
+        const mgKg = parseFloat(document.getElementById('mgPorKg').value);
+        const display = document.getElementById('resultadoDosagem');
+        if(isNaN(peso) || isNaN(mgKg) || peso <= 0 || mgKg <= 0) { display.innerText = "Insira valores válidos."; return; }
+        display.innerHTML = `Dose Alvo: <strong>${(peso * mgKg).toFixed(1)} mg</strong> por administração diária.`;
+    }
+
+    function baixarRelatorio() {
+        const conteudo = `CLÍNICA BYAKUGOU - RELATÓRIO\nPaciente: ${nomePaciente}\nSintomas: ${sintomasRelatados}\nMapeamento: ${patologiaIdentificada}`;
+        const blob = new Blob([conteudo], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Triagem_${nomePaciente}.txt`;
+        link.click();
+    }
+
+    /* FARMÁCIA DO DR. CHOPPER */
+    function renderProducts(filter) {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = '';
+        
+        const itensFiltrados = filter === 'todos' ? catalogoProdutos : catalogoProdutos.filter(p => p.cat === filter);
+        
+        itensFiltrados.forEach(p => {
+            grid.innerHTML += `
+                <div class="product-card">
+                    <div>
+                        <img src="${p.img}" alt="${p.nome}" class="product-img">
+                        <div class="product-badge">${p.cat}</div>
+                        <h4 class="product-title">${p.nome}</h4>
+                        <p class="product-desc">${p.desc}</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">฿ ${p.preco}</span>
+                        <button class="btn-add-cart" onclick="adicionarAoCarrinho(${p.id})">Adicionar</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function filterPharmacy(category, button) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        renderProducts(category);
+    }
+
+    function adicionarAoCarrinho(id) {
+        const produto = catalogoProdutos.find(p => p.id === id);
+        const itemExistente = carrinho.find(item => item.id === id);
+        if(itemExistente) { itemExistente.qtd += 1; } else { carrinho.push({ ...produto, qtd: 1 }); }
+        atualizarCarrinho();
+    }
+
+    function removerDoCarrinho(id) {
+        carrinho = carrinho.filter(item => item.id !== id);
+        atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+        const container = document.getElementById('cartItems');
+        const totalDisplay = document.getElementById('cartTotal');
+        if(carrinho.length === 0) {
+            container.innerHTML = `<div class="placeholder-text" style="margin: 40px 0;">Sua bolsa está vazia.</div>`;
+            totalDisplay.innerText = "฿ 0";
+            return;
+        }
+        container.innerHTML = '';
+        let total = 0;
+        carrinho.forEach(item => {
+            total += item.preco * item.qtd;
+            container.innerHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <strong>${item.nome}</strong>
+                        <span>฿ ${item.preco} x ${item.qtd}</span>
+                    </div>
+                    <button class="btn-remove" onclick="removerDoCarrinho(${item.id})">✕</button>
+                </div>
+            `;
+        });
+        totalDisplay.innerText = `฿ ${total}`;
+    }
+
+    function checkoutCart() {
+        if(carrinho.length === 0) { alert("A sua bolsa médica está vazia!"); return; }
+        alert("Pedido enviado! O Dr. Chopper e o bando dos Chapéus de Palha estão preparando o envio via Going Merry! 🌸");
+        carrinho = [];
+        atualizarCarrinho();
     }
 </script>
 </body>

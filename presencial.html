@@ -11,11 +11,28 @@
             --accent-tsunade: #e11d48;
             --accent-sakura: #059669;
             --accent-emergencia: #7f1d1d;
+            --accent-naruto: #f97316;
             --bg-main: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
+            --input-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --primary: #38bdf8;
+            --primary-light: #7dd3fc;
+            --accent-tsunade: #f43f5e;
+            --accent-sakura: #10b981;
+            --accent-emergencia: #ef4444;
+            --accent-naruto: #fb923c;
+            --bg-main: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
         }
 
         body {
@@ -25,7 +42,37 @@
             margin: 0;
             padding: 40px 20px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .theme-toggle-container {
+            width: 100%;
+            max-width: 1300px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-theme {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .btn-theme:hover {
+            transform: translateY(-2px);
         }
 
         .dashboard {
@@ -59,13 +106,13 @@
         }
 
         h3, h4 {
-            color: var(--primary);
+            color: var(--text-main);
             margin-top: 0;
             font-weight: 600;
         }
 
         .form-group {
-            background: #f1f5f9;
+            background: var(--input-bg);
             padding: 24px;
             border-radius: 16px;
             margin-bottom: 30px;
@@ -80,6 +127,7 @@
             box-sizing: border-box;
             transition: all 0.2s;
             background: var(--card-bg);
+            color: var(--text-main);
         }
 
         .input-text:focus {
@@ -99,7 +147,7 @@
             align-items: center;
             cursor: pointer;
             font-size: 14px;
-            color: var(--primary-light);
+            color: var(--text-muted);
             font-weight: 500;
         }
 
@@ -114,7 +162,7 @@
             width: 100%;
             padding: 14px;
             background: var(--primary);
-            color: white;
+            color: var(--bg-main);
             border: none;
             border-radius: 12px;
             font-size: 16px;
@@ -123,8 +171,35 @@
             transition: background 0.2s;
         }
 
+        [data-theme="light"] .btn-submit {
+            color: white;
+        }
+
         .btn-submit:hover {
             background: var(--primary-light);
+        }
+
+        .fila-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .btn-fast-call {
+            background: var(--accent-naruto);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-fast-call:hover {
+            opacity: 0.9;
         }
 
         .fila-container {
@@ -152,13 +227,13 @@
 
         .fila-item.emergencia {
             border-left: 6px solid var(--accent-emergencia);
-            background: #fef2f2;
+            background: rgba(127, 29, 29, 0.1);
             animation: pulse 2s infinite;
         }
 
         .fila-item.prioridade {
             border-left: 6px solid var(--accent-tsunade);
-            background: #fff5f5;
+            background: rgba(225, 29, 72, 0.05);
         }
 
         .fila-item.padrao {
@@ -185,7 +260,8 @@
         .wait-tag {
             display: inline-block;
             font-size: 11px;
-            background: #e2e8f0;
+            background: var(--input-bg);
+            color: var(--text-muted);
             padding: 2px 6px;
             border-radius: 4px;
             margin-left: 8px;
@@ -193,8 +269,8 @@
         }
 
         .btn-complete {
-            background: #ffffff;
-            color: var(--primary);
+            background: var(--card-bg);
+            color: var(--text-main);
             border: 1px solid var(--border);
             padding: 8px 16px;
             border-radius: 8px;
@@ -206,8 +282,12 @@
 
         .btn-complete:hover {
             background: var(--primary);
-            color: white;
+            color: var(--bg-main);
             border-color: var(--primary);
+        }
+
+        [data-theme="light"] .btn-complete:hover {
+            color: white;
         }
 
         .side-panel {
@@ -235,35 +315,6 @@
             border: 1px solid var(--border);
         }
 
-        .card-medicas h3 {
-            margin-bottom: 6px;
-            font-size: 20px;
-        }
-
-        .card-medicas p {
-            margin: 0 0 15px 0;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            background: #f1f5f9;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .stat-box span {
-            display: block;
-            font-size: 18px;
-            color: var(--primary);
-            margin-top: 2px;
-        }
-
         .history-card {
             background: var(--card-bg);
             padding: 24px;
@@ -274,7 +325,7 @@
 
         .filter-group {
             margin-bottom: 20px;
-            background: #f1f5f9;
+            background: var(--input-bg);
             padding: 12px;
             border-radius: 12px;
         }
@@ -283,7 +334,7 @@
             display: block;
             font-size: 12px;
             font-weight: 700;
-            color: var(--primary-light);
+            color: var(--text-muted);
             margin-bottom: 6px;
         }
 
@@ -295,6 +346,8 @@
             font-size: 14px;
             box-sizing: border-box;
             font-family: inherit;
+            background: var(--card-bg);
+            color: var(--text-main);
         }
 
         .history-list {
@@ -304,39 +357,34 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-height: 320px;
+            max-height: 180px;
             overflow-y: auto;
         }
 
         .history-item {
             padding: 12px 16px;
-            background: #f8fafc;
+            background: var(--input-bg);
             border-radius: 10px;
             font-size: 14px;
             display: flex;
             align-items: center;
             gap: 10px;
-            color: var(--primary-light);
+            color: var(--text-main);
             border: 1px solid var(--border);
             cursor: pointer;
             transition: all 0.2s;
         }
 
         .history-item:hover {
-            background: #e2e8f0;
+            background: var(--border);
             transform: translateX(4px);
         }
 
-        .history-item span {
-            color: var(--accent-sakura);
-            font-weight: bold;
-        }
-        
         .timestamp {
             margin-left: auto;
             font-size: 12px;
             color: var(--text-muted);
-            background: #e2e8f0;
+            background: var(--card-bg);
             padding: 2px 6px;
             border-radius: 4px;
         }
@@ -348,7 +396,6 @@
             padding: 20px 0;
         }
 
-        /* Modal de Prontuário */
         .modal {
             display: none;
             position: fixed;
@@ -384,28 +431,15 @@
             line-height: 1;
         }
 
-        .close-modal:hover {
-            color: var(--text-main);
-        }
-
         .modal-header {
             border-bottom: 2px solid var(--border);
             padding-bottom: 12px;
             margin-bottom: 16px;
         }
 
-        .modal-header h3 {
-            margin: 0;
-            font-size: 22px;
-        }
-
         .detail-row {
             margin-bottom: 12px;
             font-size: 14px;
-        }
-
-        .detail-row strong {
-            color: var(--primary-light);
         }
 
         .textarea-comentario {
@@ -418,16 +452,10 @@
             font-size: 13.5px;
             box-sizing: border-box;
             resize: vertical;
-            background: #f1f5f9;
-            color: #334155;
+            background: var(--input-bg);
+            color: var(--text-main);
             margin-top: 8px;
             line-height: 1.5;
-        }
-
-        .textarea-comentario:focus {
-            outline: none;
-            background: #ffffff;
-            border-color: var(--primary-light);
         }
 
         .modal-footer {
@@ -448,19 +476,19 @@
 
         .btn-modal-save {
             background: var(--primary);
-            color: white;
+            color: var(--bg-main);
             border: none;
             flex-grow: 1;
         }
 
-        .btn-modal-save:hover {
-            background: var(--primary-light);
+        [data-theme="light"] .btn-modal-save {
+            color: white;
         }
 
         .btn-modal-delete {
-            background: #fff5f5;
+            background: rgba(225, 29, 72, 0.05);
             color: var(--accent-tsunade);
-            border: 1px solid #fee2e2;
+            border: 1px solid var(--border);
         }
 
         .btn-modal-delete:hover {
@@ -470,7 +498,13 @@
         }
     </style>
 </head>
-<body>
+<body data-theme="light">
+
+<div class="theme-toggle-container">
+    <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">
+        🌙 Modo Escuro
+    </button>
+</div>
 
 <div class="dashboard">
     <div class="main-panel">
@@ -492,7 +526,10 @@
             <button onclick="addPaciente()" class="btn-submit" style="margin-top: 20px;">Registrar na Fila</button>
         </div>
 
-        <h3>Painel de Chamada</h3>
+        <div class="fila-header-actions">
+            <h3 style="margin: 0;">Painel de Chamada</h3>
+            <button class="btn-fast-call" onclick="chamarProximoRapido()">⚡ Chamar Próximo da Fila</button>
+        </div>
         <div id="ranking" class="fila-container"></div>
     </div>
 
@@ -518,10 +555,9 @@
     </div>
 </div>
 
-<!-- Modal de Detalhes -->
 <div id="detalhesModal" class="modal">
     <div class="modal-content">
-        <span class="close-modal" onclick="fecharModal()">&times;</span>
+        <span class="close-modal" onclick="fecharModal()">×</span>
         <div class="modal-header">
             <h3 id="mNome">Nome do Paciente</h3>
         </div>
@@ -544,6 +580,25 @@
     let fila = JSON.parse(localStorage.getItem('byakugou_fila')) || [];
     let historico = JSON.parse(localStorage.getItem('byakugou_historico')) || [];
     let idAtendimentoAtivo = null;
+    let vozFeminina = null;
+
+    function carregarVozFeminina() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                const voices = window.speechSynthesis.getVoices();
+                // Prioriza vozes com maior qualidade natural e nativas em pt-BR
+                vozFeminina = voices.find(v => 
+                    v.lang.includes('pt-BR') && 
+                    (v.name.toLowerCase().includes('natural') || 
+                     v.name.toLowerCase().includes('luciana') || 
+                     v.name.toLowerCase().includes('camila') || 
+                     v.name.toLowerCase().includes('google') || 
+                     v.name.toLowerCase().includes('female'))
+                ) || voices.find(v => v.lang.includes('pt-BR'));
+            };
+            window.speechSynthesis.getVoices();
+        }
+    }
 
     window.onload = function() {
         const hoje = new Date();
@@ -551,8 +606,41 @@
         const mes = String(hoje.getMonth() + 1).padStart(2, '0');
         const dia = String(hoje.getDate()).padStart(2, '0');
         document.getElementById('filtroData').value = `${ano}-${mes}-${dia}`;
+        
+        const savedTheme = localStorage.getItem('byakugou_theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeBtn').innerHTML = savedTheme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+        
+        carregarVozFeminina();
         render();
     };
+
+    function toggleTheme() {
+        const currentTheme = document.body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('byakugou_theme', newTheme);
+        document.getElementById('themeBtn').innerHTML = newTheme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+    }
+
+    function falarChamadaNaruto(nomePaciente, nomeMedica) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
+            const texto = `Atenção, por favor. Paciente ${nomePaciente}, dirija-se ao atendimento com a ${nomeMedica}.`;
+            const mensagem = new SpeechSynthesisUtterance(texto);
+            
+            if (vozFeminina) mensagem.voice = vozFeminina;
+            
+            mensagem.lang = 'pt-BR';
+            // Parâmetros refinados para voz profissional e humanizada:
+            mensagem.pitch = 1.1;     // Tom mais natural e menos sintetizado
+            mensagem.rate = 0.95;     // Cadência ligeiramente pausada e calma
+            mensagem.volume = 1.0;     // Volume completo para sala de espera
+
+            window.speechSynthesis.speak(mensagem);
+        }
+    }
 
     function guardarDados() {
         localStorage.setItem('byakugou_fila', JSON.stringify(fila));
@@ -560,7 +648,7 @@
     }
 
     function addPaciente() {
-        const nome = document.getElementById('nome').value;
+        const nome = document.getElementById('nome').value.trim();
         const pref = document.getElementById('pref').checked;
         const emerg = document.getElementById('emerg').checked;
         if(!nome) return;
@@ -572,9 +660,8 @@
 
         const p = { id: Date.now(), nome, pref, emerg, tipo, med };
         
-        if (emerg) {
-            fila.unshift(p);
-        } else if (pref) {
+        if (emerg) fila.unshift(p);
+        else if (pref) {
             let index = fila.findLastIndex(item => item.pref === true || item.emerg === true);
             fila.splice(index + 1, 0, p);
         } else {
@@ -592,9 +679,10 @@
         const index = fila.findIndex(p => p.id === id);
         const paciente = fila.splice(index, 1)[0];
         
+        falarChamadaNaruto(paciente.nome, paciente.med);
+        
         const agora = new Date();
         paciente.horario = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        
         const ano = agora.getFullYear();
         const mes = String(agora.getMonth() + 1).padStart(2, '0');
         const dia = String(agora.getDate()).padStart(2, '0');
@@ -611,6 +699,22 @@
         historico.push(paciente);
         guardarDados();
         render();
+    }
+
+    function chamarProximoRapido() {
+        if(fila.length > 0) {
+            atender(fila[0].id);
+        } else {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const mensagem = new SpeechSynthesisUtterance("Não há nenhum paciente na fila no momento.");
+                if (vozFeminina) mensagem.voice = vozFeminina;
+                mensagem.lang = 'pt-BR';
+                mensagem.pitch = 1.1;
+                mensagem.rate = 0.95;
+                window.speechSynthesis.speak(mensagem);
+            }
+        }
     }
 
     function exibirDetalhes(id) {
@@ -652,7 +756,7 @@
 
     function removerAtendimento() {
         if (!idAtendimentoAtivo) return;
-        if (confirm("Deseja mesmo apagar permanentemente este atendimento do histórico corporativo?")) {
+        if (confirm("Deseja mesmo apagar permanentemente este atendimento?")) {
             const index = historico.findIndex(item => item.id === idAtendimentoAtivo);
             if (index !== -1) {
                 historico.splice(index, 1);
@@ -670,9 +774,7 @@
 
     window.onclick = function(event) {
         const modal = document.getElementById('detalhesModal');
-        if (event.target == modal) {
-            fecharModal();
-        }
+        if (event.target == modal) fecharModal();
     }
 
     function render() {
@@ -686,7 +788,7 @@
                     <strong>${i+1}º   ${p.nome}</strong> <span class="wait-tag">${tempoTexto}</span>
                     <div>Médica Responsável: ${p.med}</div>
                 </div>
-                <button class="btn-complete" onclick="atender(${p.id})">Concluir</button>
+                <button class="btn-complete" onclick="atender(${p.id})">Chamando / Concluir</button>
             </div>`;
         });
         document.getElementById('ranking').innerHTML = htmlFila;
