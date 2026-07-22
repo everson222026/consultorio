@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Kids - Clínica Byakugou</title>
+    
+    <!-- Fontes Infantis e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-soft: #ffb3c6;
+            --primary-dark: #fb6f92;
+            --accent-blue: #a2d2ff;
+            --accent-blue-dark: #72a1e6;
+            --accent-yellow: #ffe5ec;
+            --accent-green: #a7f3d0;
+            --bg-candy: #fff5f6;
+            --text-dark: #4a3e3d;
+            --card-white: #ffffff;
+            --shadow: 0 15px 35px rgba(251, 111, 146, 0.15);
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Tema Noturno */
+        body.night-mode {
+            --bg-candy: #1e1e38;
+            --card-white: #2a2b4d;
+            --text-dark: #f1f5f9;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            --primary-soft: #4d4f80;
+            --primary-dark: #ff85a1;
+            --accent-blue: #6366f1;
+            --accent-blue-dark: #818cf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Baloo 2', sans-serif;
+            background-color: var(--bg-candy);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Nuvens Animadas no Fundo */
+        .cloud-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+            animation: floatClouds 25s linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+        .cloud::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+        .cloud::after { width: 70px; height: 70px; top: -35px; right: 15px; }
+
+        @keyframes floatClouds {
+            0% { transform: translateX(-150px) translateY(100px); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateX(110vw) translateY(100px); opacity: 0; }
+        }
+
+        /* Container Principal do App */
+        .app-container {
+            max-width: 950px;
+            width: 100%;
+            background: var(--card-white);
+            border-radius: 40px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 6px solid var(--primary-soft);
+            position: relative;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        /* Barra Superior (Status, Som, Dark Mode) */
+        .top-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 25px;
+            border: 2px dashed var(--primary-soft);
+        }
+
+        .xp-badge {
+            background: linear-gradient(135deg, #ffd166, #f7b267);
+            color: #4a3e3d;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: 'Fredoka', cursive;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(247, 178, 103, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-round {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .btn-round:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .btn-round:active {
+            transform: scale(0.9);
+        }
+
+        /* Seção Hero / Avatar Dra. Hinata */
+        .hero-section {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            border-radius: 35px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 -5px 0 rgba(0,0,0,0.05);
+        }
+
+        body.night-mode .hero-section {
+            background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+        }
+
+        .dra-avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+        }
+
+        .dra-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+        }
+
+        .bubble-speech {
+            background: white;
+            color: #4a3e3d;
+            padding: 20px;
+            border-radius: 25px;
+            max-width: 550px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            animation: floatAnimation 4s ease-in-out infinite;
+        }
+
+        .bubble-speech::after {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px 15px 10px 0;
+            border-style: solid;
+            border-color: transparent white transparent transparent;
+        }
+
+        /* Mascote Virtual Dentinho */
+        .pet-card {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 4px solid #7dd3fc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        body.night-mode .pet-card {
+            background: linear-gradient(135deg, #0c4a6e, #0284c7);
+            border-color: #0284c7;
+        }
+
+        .pet-svg {
+            width: 100px;
+            height: 100px;
+            transition: var(--transition);
+        }
+
+        .pet-svg.happy {
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        /* Grid de Jogos e Recursos */
+        .grid-half {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .box-feature {
+            background: var(--card-white);
+            border: 4px solid var(--primary-soft);
+            border-radius: 30px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .box-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        h3.feature-title {
+            font-family: 'Fredoka', cursive;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Botões Estilo "Gelatina" */
+        .btn-jelly {
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-jelly:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+        }
+
+        .btn-jelly:active {
+            transform: scale(0.95) translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+        }
+
+        /* 1. Minigame Escovação Mágica */
+        .brushing-game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: #f0fdf4;
+            padding: 15px;
+            border-radius: 20px;
+            border: 3px dashed #86efac;
+        }
+        body.night-mode .brushing-game-area {
+            background: #14532d;
+            border-color: #15803d;
+        }
+
+        .tooth-target {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+        }
+
+        .germ {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #a855f7;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            animation: floatAnimation 2s ease-in-out infinite alternate;
+        }
+
+        /* 2. Lousa Mágica Avançada */
+        #canvas-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #paintCanvas {
+            border: 3px solid var(--accent-blue);
+            background: #fff;
+            border-radius: 20px;
+            cursor: crosshair;
+            width: 100%;
+            height: 180px;
+            touch-action: none;
+        }
+
+        .brush-controls {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .brush-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+
+        .brush-color.active {
+            transform: scale(1.25);
+            border-color: #475569;
+        }
+
+        /* Jogo da Memória */
+        .memory-game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--accent-blue);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.4s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: #fffbeb;
+            color: #fb6f92;
+            border: 3px solid #fcd34d;
+        }
+
+        .memory-card .card-back {
+            position: absolute;
+            backface-visibility: hidden;
+        }
+
+        .memory-card .card-front {
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        /* Roleta de Desafios */
+        .wheel-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid #ffd166;
+            background: conic-gradient(
+                #ff9999 0deg 60deg,
+                #99ccff 60deg 120deg,
+                #99ff99 120deg 180deg,
+                #ffff99 180deg 240deg,
+                #cc99ff 240deg 300deg,
+                #ffcc99 300deg 360deg
+            );
+            transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 25px solid #ef4444;
+            z-index: 10;
+        }
+
+        /* Cronômetro */
+        .timer-display {
+            font-size: 2rem;
+            font-family: 'Fredoka', cursive;
+            color: var(--primary-dark);
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .habit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .habit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 12px;
+            border-radius: 18px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .habit-item:hover {
+            border-color: var(--primary-soft);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .habit-item i {
+            font-size: 1.3rem;
+        }
+
+        .habit-bar-container {
+            background: #e2e8f0;
+            border-radius: 12px;
+            height: 24px;
+            width: 100%;
+            margin-top: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .habit-bar-fill {
+            background: linear-gradient(90deg, var(--accent-blue-dark), #34d399);
+            width: 0%;
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        /* Painel de Missões de Conquista do Código */
+        .mission-panel {
+            grid-column: span 2;
+            background: #f0fdf4;
+            border: 4px solid #86efac;
+            border-radius: 35px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        body.night-mode .mission-panel {
+            background: #14532d;
+            border-color: #15803d;
+        }
+
+        .mission-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mission-card {
+            background: var(--card-white);
+            padding: 15px 25px;
+            border-radius: 20px;
+            border: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .mission-card.completed {
+            border-color: #34d399;
+            background: #e6fcf5;
+            color: #065f46;
+        }
+
+        .code-reveal-banner {
+            display: none;
+            background: linear-gradient(135deg, #34d399, #10b981);
+            color: white;
+            padding: 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Baú de Tesouros */
+        .rewards-box {
+            background: #fffbeb;
+            border: 4px solid #fcd34d;
+            border-radius: 35px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        body.night-mode .rewards-box {
+            background: #3c331d;
+            border-color: #b45309;
+        }
+
+        .code-input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .code-input {
+            padding: 12px 20px;
+            border: 3px solid #fcd34d;
+            border-radius: 20px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        /* Modais */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            color: #4a3e3d;
+            padding: 30px;
+            border-radius: 40px;
+            max-width: 600px;
+            width: 100%;
+            border: 12px double #fcd34d;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .cert-print-area {
+            border: 3px dashed #fcd34d;
+            padding: 25px;
+            border-radius: 25px;
+            background: #fffdf5;
+            margin: 20px 0;
+        }
+
+        /* Lançamento de Confetes */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Animações */
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes bounce {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.05) translateY(-8px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .hero-section { flex-direction: column; text-align: center; }
+            .bubble-speech::after { display: none; }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certModal, #certModal * { visibility: visible; }
+            #certModal { position: absolute; left: 0; top: 0; width: 100%; background: none; }
+            .modal-content { border: none; width: 100%; }
+            .canvas-btn, .btn-jelly { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Confetti Overlay -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Nuvens decorativas de fundo -->
+    <div class="cloud-bg" id="cloudBg"></div>
+
+    <div class="app-container">
+
+        <!-- Status e Controles -->
+        <div class="top-status-bar">
+            <div class="xp-badge">
+                <i class="fa-solid fa-crown"></i> Nível: <span id="levelLabel">1</span> (<span id="xpLabel">0</span> XP)
+            </div>
+            <div class="control-buttons">
+                <button class="btn-round" onclick="toggleMusic()" title="Música Mágica" id="musicBtn">
+                    <i class="fa-solid fa-music"></i>
+                </button>
+                <button class="btn-round" onclick="toggleNightMode()" title="Modo Dia/Noite" id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Seção Hero com Dra. Hinata -->
+        <div class="hero-section">
+            <div class="dra-avatar-container">
+                <img src="https://easydrawingguides.com/wp-content/uploads/2021/11/how-to-draw-hinata-hyuga-from-naruto-featured-image-1200-1.png" alt="Dra. Hinata" class="dra-avatar">
+            </div>
+            <div class="bubble-speech">
+                <span id="draTalk">Olá, amiguinho(a)! Eu sou a Dra. Hinata. Prontinho para explorar o nosso pergaminho interativo de hoje? Complete as 3 missões para achar o Código do Baú!</span>
+            </div>
+        </div>
+
+        <!-- Mascote Dentinho Virtual -->
+        <div class="pet-card">
+            <svg class="pet-svg happy" id="petSvg" viewBox="0 0 100 100">
+                <path d="M20,20 C30,10 40,30 50,20 C60,30 70,10 80,20 C90,40 85,75 75,90 C65,95 55,85 50,90 C45,85 35,95 25,90 C15,75 10,40 20,20 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="4"/>
+                <circle cx="35" cy="45" r="6" fill="#475569" id="eyeLeft"/>
+                <circle cx="65" cy="45" r="6" fill="#475569" id="eyeRight"/>
+                <circle cx="33" cy="43" r="2" fill="#fff"/>
+                <circle cx="63" cy="43" r="2" fill="#fff"/>
+                <ellipse cx="28" cy="55" rx="5" ry="3" fill="#ffb3c6"/>
+                <ellipse cx="72" cy="55" rx="5" ry="3" fill="#ffb3c6"/>
+                <path d="M42,58 Q50,66 58,58" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" id="mouth"/>
+            </svg>
+            <strong style="font-family: 'Fredoka', cursive; font-size: 1.2rem;">Seu Amigo "Dentinho"</strong>
+            <span id="petMoodText" style="font-size: 0.95rem; opacity: 0.85;">Ganhe XP nos jogos para me deixar feliz! 😊</span>
+        </div>
+
+        <!-- Painel de Missões para Liberar o Código -->
+        <div class="mission-panel">
+            <h3 class="feature-title" style="color: #10b981; justify-content: center;">
+                <i class="fa-solid fa-list-check"></i> Painel de Missões Ninja
+            </h3>
+            <p>Jogue as atividades e conclua as missões abaixo para liberar seu Código Secreto!</p>
+            
+            <div class="mission-list">
+                <div class="mission-card" id="quest-brush">
+                    <i class="fa-regular fa-circle" id="quest-brush-icon"></i>
+                    <span>Escovação Mágica</span>
+                </div>
+                <div class="mission-card" id="quest-memory">
+                    <i class="fa-regular fa-circle" id="quest-memory-icon"></i>
+                    <span>Jogo da Memória</span>
+                </div>
+                <div class="mission-card" id="quest-timer">
+                    <i class="fa-regular fa-circle" id="quest-timer-icon"></i>
+                    <span>Super Cronômetro</span>
+                </div>
+            </div>
+
+            <div class="code-reveal-banner" id="codeRevealBanner">
+                🎉 INCRÍVEL! Você venceu todas as missões! O Código Secreto do Baú é: 
+                <span style="font-size: 1.5rem; background: rgba(0,0,0,0.15); padding: 5px 15px; border-radius: 12px; margin-left: 10px; letter-spacing: 1px;">NINJA-DENTINHO</span>
+            </div>
+        </div>
+
+        <!-- Grid de Jogos -->
+        <div class="grid-half">
+            
+            <!-- 1. Minigame: Escovação Mágica -->
+            <div class="box-feature">
+                <h3 class="feature-title" style="color: #16a34a;"><i class="fa-solid fa-wand-magic-sparkles"></i> Escovação Mágica</h3>
+                <p>Toque rápido nos monstrinhos da placa bacteriana para escovar e limpar o dente!</p>
+                <div class="brushing-game-area">
+                    <div class="tooth-target" id="brushingTooth">
+                        <svg viewBox="0 0 100 100" style="width:100%; height:100%;">
+                            <path d="M25,25 C35,15 45,35 50,25 C55,35 65,15 75,25 C85,45 80,75 70,85 C60,90 55,80 50,85 C45,80 40,90 30,85 C20,75 15,45 25,25 Z" fill="#ffffff" stroke="#86efac" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <button class="btn-jelly" style="background:#16a34a;" onclick="resetBrushGame()">Jogar Novamente</button>
+                </div>
+            </div>
+
+            <!-- 2. Cronômetro de Escovação de 2 Minutos -->
+            <div class="box-feature">
+                <h3 class="feature-title" style="color: var(--primary-dark);"><i class="fa-solid fa-stopwatch"></i> Super Escovação 2 Min</h3>
+                <p>Comece a escovar os dentes agora! Siga o tempo mágico até o final.</p>
+                <div class="timer-display" id="timer">02:00</div>
+                <div style="text-align:center;">
+                    <button class="btn-jelly" id="timerBtn" onclick="toggleTimer()">Começar Missão!</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Grid Layout 2 -->
+        <div class="grid-half">
+
+            <!-- 3. Jogo da Memória Ninja -->
+            <div class="box-feature">
+                <h3 class="feature-title" style="color: #72a1e6;"><i class="fa-solid fa-gamepad"></i> Memória dos Heróis</h3>
+                <p>Ache os pares saudáveis para ativar seu escudo de proteção!</p>
+                <div class="memory-game-grid" id="memoryGrid"></div>
+            </div>
+
+            <!-- 4. Lousa Mágica Avançada -->
+            <div class="box-feature">
+                <h3 class="feature-title" style="color: var(--accent-blue-dark);"><i class="fa-solid fa-palette"></i> Lousa Mágica</h3>
+                <p>Faça uma linda obra de arte, salve e baixe o desenho no celular!</p>
+                <div id="canvas-container">
+                    <canvas id="paintCanvas"></canvas>
+                    <div class="brush-controls">
+                        <div class="brush-color active" style="background: #fb6f92;" onclick="setBrushColor('#fb6f92', this)"></div>
+                        <div class="brush-color" style="background: #a2d2ff;" onclick="setBrushColor('#a2d2ff', this)"></div>
+                        <div class="brush-color" style="background: #ffd166;" onclick="setBrushColor('#ffd166', this)"></div>
+                        <div class="brush-color" style="background: #34d399;" onclick="setBrushColor('#34d399', this)"></div>
+                        <div class="brush-color" style="background: #000000;" onclick="setBrushColor('#000000', this)"></div>
+                        <button class="btn-jelly" style="padding: 5px 12px; font-size: 0.9rem;" onclick="clearCanvas()">Limpar</button>
+                        <button class="btn-jelly" style="padding: 5px 12px; font-size: 0.9rem; background:#4caf50;" onclick="submitDrawing()">Salvar!</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Grid Layout 3 -->
+        <div class="grid-half">
+
+            <!-- 5. Roleta de Desafios Ninja -->
+            <div class="box-feature">
+                <h3 class="feature-title" style="color: #d97706;"><i class="fa-solid fa-dice"></i> Roleta de Desafios</h3>
+                <p>Gire para ganhar um desafio divertido da Dra. Hinata valendo XP bônus!</p>
+                <div class="wheel-box">
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel" id="luckyWheel"></div>
+                    </div>
+                    <button class="btn-jelly" style="background:#d97706;" onclick="spinWheel()">Girar Roda! 🎲</button>
+                </div>
+            </div>
+
+            <!-- 6. Calculadora de Hábitos Saudáveis -->
+            <div class="box-feature">
+                <h3 class="feature-title" style="color: #0284c7;"><i class="fa-solid fa-heart-pulse"></i> Missão Saúde do Dia</h3>
+                <p>Marque as ações de hoje para alimentar seu mascote Dentinho!</p>
+                <div class="habit-list">
+                    <div class="habit-item" onclick="toggleHabit(this, 25)">
+                        <i class="fa-regular fa-square"></i>
+                        <span>Escovei meus dentes!</span>
+                    </div>
+                    <div class="habit-item" onclick="toggleHabit(this, 25)">
+                        <i class="fa-regular fa-square"></i>
+                        <span>Usei o fio dental ninja!</span>
+                    </div>
+                    <div class="habit-item" onclick="toggleHabit(this, 25)">
+                        <i class="fa-regular fa-square"></i>
+                        <span>Comi frutas e saladas!</span>
+                    </div>
+                    <div class="habit-item" onclick="toggleHabit(this, 25)">
+                        <i class="fa-regular fa-square"></i>
+                        <span>Bebi bastante água pura!</span>
+                    </div>
+                </div>
+                <div class="habit-bar-container">
+                    <div class="habit-bar-fill" id="habitBar"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Baú Secreto de Recompensas -->
+        <div class="rewards-box">
+            <h3 style="font-family:'Fredoka'; color: #d97706; margin:0;"><i class="fa-solid fa-box-open"></i> Baú de Tesouros de Byakugou</h3>
+            <p>Conclua os jogos, copie o <strong>Código Secreto</strong> liberado no painel e cole abaixo para ganhar seu Certificado Premium!</p>
+            <div class="code-input-group">
+                <input type="text" class="code-input" id="secretCode" placeholder="CÓDIGO SECRETO">
+                <button class="btn-jelly" style="background:#d97706;" onclick="unlockReward()">Abrir Baú 🗝️</button>
+            </div>
+        </div>
+
+        <!-- Área Privada dos Pais + FAQ Clínico -->
+        <div style="background: rgba(0,0,0,0.03); border-radius: 30px; padding: 25px; margin-top: 30px;">
+            <h3 style="font-family:'Fredoka'; margin: 0 0 15px 0;">
+                <i class="fa-solid fa-user-shield"></i> Espaço Pais: Guia Rápido & Primeiros Socorros
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <details style="background: white; padding: 15px; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.02); color: #4a3e3d;">
+                    <summary style="font-weight: bold; font-size: 1.05rem;">🩸 O dente de leite caiu e está sangrando muito. O que fazer?</summary>
+                    <p style="margin-top: 10px; color: #64748b; line-height: 1.5;">Mantenha a calma. Faça uma compressão leve mordendo uma gaze limpa ou algodão úmido por cerca de 10 minutos. Evite bochechos violentos e alimentos muito quentes. Se o sangramento não parar, contate nossa equipe imediatamente.</p>
+                </details>
+                <details style="background: white; padding: 15px; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.02); color: #4a3e3d;">
+                    <summary style="font-weight: bold; font-size: 1.05rem;">🏫 Meu filho quebrou o dente na escola. Qual a urgência?</summary>
+                    <p style="margin-top: 10px; color: #64748b; line-height: 1.5;">Lave a região com água fria. Se encontrar o pedaço do dente quebrado, coloque-o imediatamente em um copo com soro fisiológico, leite ou na própria saliva da criança. Procure-nos idealmente em até 2 horas para maiores taxas de sucesso na reconstrução.</p>
+                </details>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pop-up Modal da Roleta (Desafios) -->
+    <div class="modal" id="challengeModal">
+        <div class="modal-content" style="border-color: #ffd166;">
+            <i class="fa-solid fa-dice" style="font-size:3.5rem; color:#d97706; animation: pulse 1.5s infinite;"></i>
+            <h2 style="font-family:'Fredoka'; color: #d97706; margin: 15px 0 5px 0;">DESAFIO NINJA SORTEADO!</h2>
+            <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 20px;">Cumpra a tarefa para ganhar seu bônus de XP!</p>
+            
+            <div class="cert-print-area" style="background: #fffbeb; border-color: #fcd34d;">
+                <p style="font-size: 1.4rem; font-family: 'Fredoka', cursive; color: #b45309; margin: 10px 0;" id="challengeText">Desafio</p>
+            </div>
+            
+            <div style="display:flex; justify-content:center; gap: 15px;">
+                <button class="btn-jelly" style="background:#d97706;" onclick="completeChallenge()">Eu fiz! 🏆</button>
+                <button class="btn-jelly" style="background:#94a3b8;" onclick="closeChallengeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal do Certificado Premium -->
+    <div class="modal" id="certModal">
+        <div class="modal-content">
+            <i class="fa-solid fa-crown" style="font-size:3.5rem; color:#ffd166;"></i>
+            <h2 style="font-family:'Fredoka'; color: var(--primary-dark); margin: 15px 0 5px 0;">PERGAMINHO DE BRAVURA</h2>
+            <p>Digite o nome do pequeno guerreiro(a) para fabricar o certificado oficial e liberar seus prêmios!</p>
+            
+            <input type="text" id="childName" placeholder="Nome do Pequeno Herói" style="padding: 12px; font-size: 1.2rem; border-radius: 15px; border: 3px solid #ffd166; width: 80%; text-align: center; font-family: 'Baloo 2'; font-weight: bold; margin-bottom: 15px;">
+            
+            <div class="cert-print-area" id="certPrintArea">
+                <p style="font-size: 1.8rem; font-family: 'Fredoka', cursive; color: var(--accent-blue-dark); margin: 10px 0;" id="displayName">Nome do Herói</p>
+                <p style="font-size: 1.1rem; line-height: 1.5;">Completou com coragem e alegria todas as missões de saúde ninja sob os cuidados e supervisão da <strong>Dra. Hinata</strong> na <strong>Clínica Byakugou</strong>!</p>
+                
+                <!-- Novos Prêmios Embutidos -->
+                <div style="margin-top: 15px; padding: 10px; background: #e6fcf5; border-radius: 15px; border: 2px dashed #34d399;">
+                    <p style="margin: 0; font-weight: bold; color: #065f46; font-size: 1.05rem;">
+                        🎁 PRÊMIOS RESGATADOS NA RECEPÇÃO:
+                    </p>
+                    <p style="margin: 5px 0 0 0; font-size: 1rem; color: #0f5132;">
+                        ★ 1 Lindo Brinquedo + ★ 1 Kit de Escovação Kids!
+                    </p>
+                </div>
+                <br>
+                <span style="font-size: 0.9rem; color: #94a3b8;">Data: <span id="certDate">--/--/----</span></span>
+            </div>
+            
+            <div style="display:flex; justify-content:center; gap: 15px;">
+                <button class="btn-jelly" style="background:#4caf50;" onclick="printCert()">Imprimir 🖨️</button>
+                <button class="btn-jelly" style="background:#94a3b8;" onclick="closeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Gerenciador de Estados e Missões ---
+        let state = {
+            xp: parseInt(localStorage.getItem('ninja_xp')) || 0,
+            level: parseInt(localStorage.getItem('ninja_level')) || 1,
+            musicOn: false,
+            nightMode: false
+        };
+
+        // Rastreio dos 3 minigames concluídos
+        let quests = {
+            brushing: false,
+            memory: false,
+            timer: false
+        };
+
+        function updateQuestsUI() {
+            if (quests.brushing) {
+                document.getElementById('quest-brush').classList.add('completed');
+                document.getElementById('quest-brush-icon').className = "fa-solid fa-circle-check";
+                document.getElementById('quest-brush-icon').style.color = "#10b981";
+            }
+            if (quests.memory) {
+                document.getElementById('quest-memory').classList.add('completed');
+                document.getElementById('quest-memory-icon').className = "fa-solid fa-circle-check";
+                document.getElementById('quest-memory-icon').style.color = "#10b981";
+            }
+            if (quests.timer) {
+                document.getElementById('quest-timer').classList.add('completed');
+                document.getElementById('quest-timer-icon').className = "fa-solid fa-circle-check";
+                document.getElementById('quest-timer-icon').style.color = "#10b981";
+            }
+
+            // Se as 3 estiverem prontas, libera o banner do código secreto
+            if (quests.brushing && quests.memory && quests.timer) {
+                document.getElementById('codeRevealBanner').style.display = 'block';
+                document.getElementById('draTalk').innerText = "💖 ESPETACULAR! Você provou sua coragem nos jogos! Copie o código 'NINJA-DENTINHO' e cole lá embaixo no meu Baú para liberar seu Certificado, seu Brinquedo e seu Kit de Escovação!";
+                triggerConfetti();
+                playSynthSound('levelUp');
+            }
+        }
+
+        function updateStateUI() {
+            document.getElementById('xpLabel').innerText = state.xp;
+            document.getElementById('levelLabel').innerText = state.level;
+        }
+
+        function addXP(amount, reason = "") {
+            state.xp += amount;
+            const threshold = state.level * 100;
+            if (state.xp >= threshold) {
+                state.xp -= threshold;
+                state.level++;
+                triggerConfetti();
+                speak(`Parabéns! Você alcançou o nível ${state.level}! Que poder incrível!`);
+                playSynthSound('levelUp');
+            } else {
+                playSynthSound('xp');
+            }
+            localStorage.setItem('ninja_xp', state.xp);
+            localStorage.setItem('ninja_level', state.level);
+            updateStateUI();
+            
+            if(reason) {
+                document.getElementById('draTalk').innerText = `✨ +${amount} XP! ${reason}`;
+            }
+            reactPet();
+        }
+
+        // --- Gerador de Nuvens Animadas ---
+        function generateClouds() {
+            const container = document.getElementById('cloudBg');
+            for (let i = 0; i < 5; i++) {
+                let cloud = document.createElement('div');
+                cloud.className = 'cloud';
+                cloud.style.width = `${Math.random() * 80 + 100}px`;
+                cloud.style.height = `${Math.random() * 40 + 40}px`;
+                cloud.style.top = `${Math.random() * 80}%`;
+                cloud.style.animationDelay = `${Math.random() * 20}s`;
+                container.appendChild(cloud);
+            }
+        }
+
+        // --- Sintetizador Web Audio API ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        let melodyTimeout;
+        let melodyIndex = 0;
+
+        // Notas de "Brilha, Brilha, Estrelinha" (Frequência em Hz, Duração em Segundos)
+        const starMelody = [
+            { note: 261.63, dur: 0.5 }, { note: 261.63, dur: 0.5 }, { note: 392.00, dur: 0.5 }, { note: 392.00, dur: 0.5 },
+            { note: 440.00, dur: 0.5 }, { note: 440.00, dur: 0.5 }, { note: 392.00, dur: 1.0 },
+            { note: 349.23, dur: 0.5 }, { note: 349.23, dur: 0.5 }, { note: 329.63, dur: 0.5 }, { note: 329.63, dur: 0.5 },
+            { note: 293.66, dur: 0.5 }, { note: 293.66, dur: 0.5 }, { note: 261.63, dur: 1.0 },
+            
+            { note: 392.00, dur: 0.5 }, { note: 392.00, dur: 0.5 }, { note: 349.23, dur: 0.5 }, { note: 349.23, dur: 0.5 },
+            { note: 329.63, dur: 0.5 }, { note: 329.63, dur: 0.5 }, { note: 293.66, dur: 1.0 },
+            { note: 392.00, dur: 0.5 }, { note: 392.00, dur: 0.5 }, { note: 349.23, dur: 0.5 }, { note: 349.23, dur: 0.5 },
+            { note: 329.63, dur: 0.5 }, { note: 329.63, dur: 0.5 }, { note: 293.66, dur: 1.0 },
+            
+            { note: 261.63, dur: 0.5 }, { note: 261.63, dur: 0.5 }, { note: 392.00, dur: 0.5 }, { note: 392.00, dur: 0.5 },
+            { note: 440.00, dur: 0.5 }, { note: 440.00, dur: 0.5 }, { note: 392.00, dur: 1.0 },
+            { note: 349.23, dur: 0.5 }, { note: 349.23, dur: 0.5 }, { note: 329.63, dur: 0.5 }, { note: 329.63, dur: 0.5 },
+            { note: 293.66, dur: 0.5 }, { note: 293.66, dur: 0.5 }, { note: 261.63, dur: 1.0 }
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSynthSound(type) {
+            initAudio();
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'xp') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); 
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.15);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+                osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+            } else if (type === 'levelUp') {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; 
+                notes.forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
+                    g.gain.setValueAtTime(0.08, audioCtx.currentTime + idx * 0.1);
+                    g.gain.linearRampToValueAtTime(0, audioCtx.currentTime + idx * 0.1 + 0.4);
+                    o.start(audioCtx.currentTime + idx * 0.1);
+                    o.stop(audioCtx.currentTime + idx * 0.1 + 0.4);
+                    o.onended = () => { o.disconnect(); g.disconnect(); };
+                });
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.05);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+                osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+            }
+        }
+
+        // Função recursiva para tocar a melodia sem encavalar áudio
+        function playNextNote() {
+            if (!state.musicOn) return;
+
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const item = starMelody[melodyIndex];
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            // Som limpo de caixinha de música
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(item.note, audioCtx.currentTime);
+
+            // Envelope de volume (com leve fade-in e fade-out exponencial para evitar "clicks")
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + item.dur * 0.95);
+
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + item.dur);
+
+            // Desconecta os nodes ao final de cada nota para liberar memória do navegador
+            osc.onended = () => {
+                osc.disconnect();
+                gain.disconnect();
+            };
+
+            // Programa a próxima nota na sequência
+            melodyIndex = (melodyIndex + 1) % starMelody.length;
+            melodyTimeout = setTimeout(playNextNote, item.dur * 1000);
+        }
+
+        function toggleMusic() {
+            initAudio();
+            state.musicOn = !state.musicOn;
+            const btn = document.getElementById('musicBtn');
+
+            if (state.musicOn) {
+                btn.style.background = '#86efac';
+                btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                melodyIndex = 0; // Reinicia do início sempre que ativa
+                playNextNote();
+            } else {
+                btn.style.background = 'white';
+                btn.innerHTML = '<i class="fa-solid fa-music"></i>';
+                clearTimeout(melodyTimeout);
+            }
+        }
+
+        // --- Mascote Dentinho Interativo ---
+        function reactPet() {
+            const pet = document.getElementById('petSvg');
+            const mood = document.getElementById('petMoodText');
+            pet.classList.remove('happy');
+            void pet.offsetWidth; 
+            pet.classList.add('happy');
+            
+            const randomPhrases = [
+                "Você está se saindo muito bem! 🚀",
+                "Adoro dentes super limpos! 🦷",
+                "Eu fico alegre quando você completa missões! ✨",
+                "Uau, sua escovação é de campeão! 🎉"
+            ];
+            mood.innerText = randomPhrases[Math.floor(Math.random() * randomPhrases.length)];
+        }
+
+        // --- Minigame: Escovação Mágica ---
+        let activeGerms = 0;
+        function createGerms() {
+            const tooth = document.getElementById('brushingTooth');
+            
+            document.querySelectorAll('.germ').forEach(g => g.remove());
+            activeGerms = 5;
+
+            for(let i=0; i < 5; i++) {
+                const germ = document.createElement('div');
+                germ.className = 'germ';
+                germ.innerHTML = '👾';
+                germ.style.top = `${Math.random() * 50 + 25}%`;
+                germ.style.left = `${Math.random() * 50 + 25}%`;
+                
+                germ.onclick = (e) => {
+                    e.stopPropagation();
+                    germ.remove();
+                    activeGerms--;
+                    playSynthSound('click');
+                    if(activeGerms === 0) {
+                        triggerConfetti();
+                        addXP(30, "Excelente! Você destruiu todos os germes! Seus dentes estão blindados!");
+                        quests.brushing = true;
+                        updateQuestsUI();
+                    }
+                };
+                tooth.appendChild(germ);
+            }
+        }
+
+        function resetBrushGame() {
+            createGerms();
+            playSynthSound('click');
+        }
+
+        // --- Jogo da Memória ---
+        const cardIcons = ['🦷', '🪥', '🍎', '⭐', '🛡️', '⚡'];
+        let cards = [...cardIcons, ...cardIcons];
+        let flippedCards = [];
+        let matchedCount = 0;
+
+        function setupMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            flippedCards = [];
+            matchedCount = 0;
+            cards.sort(() => Math.random() - 0.5);
+
+            cards.forEach((icon, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.value = icon;
+                card.dataset.index = index;
+                
+                card.innerHTML = `
+                    <div class="card-back">❔</div>
+                    <div class="card-front" style="display:none;">${icon}</div>
+                `;
+
+                card.onclick = () => {
+                    if (flippedCards.length < 2 && !card.classList.contains('flipped')) {
+                        flipCard(card);
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            playSynthSound('click');
+            card.classList.add('flipped');
+            card.querySelector('.card-back').style.display = 'none';
+            card.querySelector('.card-front').style.display = 'block';
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 800);
+            }
+        }
+
+        function checkMatch() {
+            const [c1, c2] = flippedCards;
+            if (c1.dataset.value === c2.dataset.value) {
+                matchedCount += 2;
+                if (matchedCount === cards.length) {
+                    triggerConfetti();
+                    addXP(50, "Que memória incrível! Você achou todos os pares como um ninja!");
+                    quests.memory = true;
+                    updateQuestsUI();
+                    setTimeout(setupMemoryGame, 3000);
+                }
+            } else {
+                c1.classList.remove('flipped');
+                c2.classList.remove('flipped');
+                c1.querySelector('.card-back').style.display = 'block';
+                c1.querySelector('.card-front').style.display = 'none';
+                c2.querySelector('.card-back').style.display = 'block';
+                c2.querySelector('.card-front').style.display = 'none';
+            }
+            flippedCards = [];
+        }
+
+        // --- Cronômetro de Escovação ---
+        let timerSeconds = 120;
+        let timerInterval;
+        let isRunning = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerBtn');
+            playSynthSound('click');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = "Continuar!";
+                isRunning = false;
+            } else {
+                isRunning = true;
+                btn.innerText = "Pausar!";
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        triggerConfetti();
+                        addXP(60, "Você escovou por 2 minutos inteiros! Seus dentes estão brilhando de orgulho!");
+                        quests.timer = true;
+                        updateQuestsUI();
+                        resetTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerSeconds = 120;
+            isRunning = false;
+            updateTimerDisplay();
+            document.getElementById('timerBtn').innerText = "Começar Missão!";
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            document.getElementById('timer').innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // --- Lousa Mágica ---
+        const canvas = document.getElementById('paintCanvas');
+        const cCtx = canvas.getContext('2d');
+        let isDrawing = false;
+        let brushColor = '#fb6f92';
+
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = 180;
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDraw);
+        canvas.addEventListener('touchstart', (e) => { startDraw(e.touches[0]); });
+        canvas.addEventListener('touchmove', (e) => { draw(e.touches[0]); });
+        canvas.addEventListener('touchend', stopDraw);
+
+        function startDraw(e) {
+            isDrawing = true;
+            cCtx.beginPath();
+            const rect = canvas.getBoundingClientRect();
+            cCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            cCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            cCtx.strokeStyle = brushColor;
+            cCtx.lineWidth = 6;
+            cCtx.lineCap = 'round';
+            cCtx.stroke();
+        }
+
+        function stopDraw() { isDrawing = false; }
+
+        function setBrushColor(color, element) {
+            brushColor = color;
+            document.querySelectorAll('.brush-color').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Limpa a Lousa Mágica
+        function clearCanvas() {
+            cCtx.clearRect(0, 0, canvas.width, canvas.height);
+            playSynthSound('click');
+        }
+
+        // Desenho salvo
+        function submitDrawing() {
+            playSynthSound('levelUp');
+            triggerConfetti();
+            addXP(40, "Desenho salvo com sucesso! Já mostrei no painel digital da clínica!");
+            
+            const link = document.createElement('a');
+            link.download = 'meu_desenho_byakugou.png';
+            link.href = canvas.toDataURL();
+            link.click();
+            clearCanvas();
+        }
+
+        // --- Roleta de Desafios Ninja Corrigida ---
+        let currentRotation = 0;
+        let isSpinning = false;
+        const wheelChallenges = [
+            "Careta Engraçada 🤪 (Dê o seu sorriso mais maluco no espelho!)",
+            "High-Five 🖐️ (Dê um toque de cinco em quem estiver com você!)",
+            "Pulo do Sapo 🐸 (Pule 5 vezes bem alto!)",
+            "Dança do Dentinho 💃 (Faça uma dancinha da vitória de 5 segundos!)",
+            "Super Abraço 🤗 (Dê um abraço bem forte nos pais ou responsáveis!)",
+            "Sorriso de Leão 🦁 (Mostre todos os seus dentes e dê um rugido feliz!)"
+        ];
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            playSynthSound('click');
+            
+            const randomRotation = Math.floor(Math.random() * 360) + 1440; // no mínimo 4 giros completos
+            currentRotation += randomRotation;
+            const wheel = document.getElementById('luckyWheel');
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                triggerConfetti();
+                
+                // Cálculo da fatia selecionada (6 fatias de 60 graus)
+                const finalAngle = currentRotation % 360;
+                const section = Math.floor(((360 - finalAngle) % 360) / 60);
+                const selectedChallenge = wheelChallenges[section];
+                
+                // Abre o Pop-up na tela com o desafio
+                openChallengeModal(selectedChallenge);
+            }, 3000);
+        }
+
+        function openChallengeModal(challenge) {
+            document.getElementById('challengeText').innerText = challenge;
+            document.getElementById('challengeModal').style.display = 'flex';
+        }
+
+        function closeChallengeModal() {
+            document.getElementById('challengeModal').style.display = 'none';
+        }
+
+        function completeChallenge() {
+            addXP(35, "Você completou o desafio da roleta ninja!");
+            closeChallengeModal();
+        }
+
+        // --- Calculadora de Hábitos ---
+        let habitScore = 0;
+        function toggleHabit(elem, points) {
+            const icon = elem.querySelector('i');
+            if (icon.classList.contains('fa-square')) {
+                icon.className = 'fa-solid fa-square-check';
+                icon.style.color = '#10b981';
+                habitScore += points;
+                addXP(20, "Hábito saudável praticado!");
+            } else {
+                icon.className = 'fa-regular fa-square';
+                icon.style.color = 'inherit';
+                habitScore -= points;
+            }
+            document.getElementById('habitBar').style.width = habitScore + '%';
+        }
+
+        // --- Destravamento do Baú (Com Brinquedo e Kit Escovação) ---
+        function unlockReward() {
+            const code = document.getElementById('secretCode').value.trim().toUpperCase();
+            if (code === 'NINJA-DENTINHO') {
+                triggerConfetti();
+                playSynthSound('levelUp');
+                
+                const date = new Date();
+                document.getElementById('certDate').innerText = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+                
+                document.getElementById('certModal').style.display = 'flex';
+            } else {
+                alert("Código incorreto! Você precisa completar as 3 missões no painel para descobrir o código.");
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('certModal').style.display = 'none';
+        }
+
+        const nameInput = document.getElementById('childName');
+        nameInput.oninput = function() {
+            document.getElementById('displayName').innerText = nameInput.value || "Pequeno Herói";
+        };
+
+        function printCert() {
+            window.print();
+        }
+
+        // --- Modo Escuro / Noturno ---
+        function toggleNightMode() {
+            document.body.classList.toggle('night-mode');
+            const isNight = document.body.classList.contains('night-mode');
+            const btn = document.getElementById('themeBtn');
+            btn.innerHTML = isNight ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            playSynthSound('click');
+        }
+
+        // --- Sistema de Voz (TTS) ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1.1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- Efeito de Confetes ---
+        const confCanvas = document.getElementById('confettiCanvas');
+        const confCtx = confCanvas.getContext('2d');
+        let particles = [];
+        const colors = ['#fb6f92', '#ffb3c6', '#a2d2ff', '#34d399', '#fcd34d'];
+
+        confCanvas.width = window.innerWidth;
+        confCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            confCanvas.width = window.innerWidth;
+            confCanvas.height = window.innerHeight;
+        });
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * confCanvas.width;
+                this.y = Math.random() * -200 - 50;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 4 - 2;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+            }
+
+            draw() {
+                confCtx.save();
+                confCtx.translate(this.x, this.y);
+                confCtx.rotate((this.rotation * Math.PI) / 180);
+                confCtx.fillStyle = this.color;
+                confCtx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                confCtx.restore();
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new ConfettiParticle());
+            }
+        }
+
+        function animateConfetti() {
+            confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            particles.forEach((p, idx) => {
+                p.update();
+                p.draw();
+                if (p.y > confCanvas.height) {
+                    particles.splice(idx, 1);
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // --- Inicializações ---
+        generateClouds();
+        resetBrushGame();
+        setupMemoryGame();
+        updateStateUI();
+        animateConfetti();
+    </script>
+</body>
+</html>

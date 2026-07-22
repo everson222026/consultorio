@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - Clínica Byakugou</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent-tsunade: #e11d48;
+            --accent-sakura: #059669;
+            --accent-blue: #2563eb;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --chakra-color: linear-gradient(90deg, #38bdf8, #2563eb, #1d4ed8);
+        }
+
+        body.dark-theme {
+            --primary: #cbd5e1;
+            --primary-light: #94a3b8;
+            --accent-tsunade: #fb7185;
+            --accent-sakura: #34d399;
+            --accent-blue: #60a5fa;
+            --bg-main: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* MODO BYAKUGOU LIBERADO */
+        body.byakugou-active {
+            --accent-tsunade: #a855f7;
+            --accent-sakura: #c084fc;
+            --accent-blue: #d8b4fe;
+            --chakra-color: linear-gradient(90deg, #d8b4fe, #a855f7, #6b21a8);
+            animation: auraGlow 4s ease infinite;
+        }
+
+        @keyframes auraGlow {
+            0%, 100% { background-color: var(--bg-main); }
+            50% { background-color: rgba(168, 85, 247, 0.04); }
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 60px 20px;
+            min-height: 100vh;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            scroll-behavior: smooth;
+        }
+
+        /* BARRA DE CHAKRA (SCROLL) */
+        .chakra-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(0,0,0,0.05);
+            z-index: 9999;
+        }
+        .chakra-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--chakra-color);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+            transition: width 0.1s ease-out;
+        }
+
+        .portal-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 45px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            position: relative;
+            backdrop-filter: blur(8px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            max-width: 280px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        .logo-img:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-toggle {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+        .btn-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        h1 { text-align: center; font-size: 3rem; margin: 15px 0 8px; letter-spacing: -0.5px; }
+        .subtitle { text-align: center; color: var(--accent-sakura); font-weight: 600; font-size: 1.4rem; margin-bottom: 40px;}
+
+        /* === MASCOTE FLUTUANTE AUMENTADO === */
+        .mascote-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            pointer-events: none;
+        }
+
+        .mascote-wrapper {
+            position: relative;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .mascote-img {
+            width: 320px; /* TAMANHO AUMENTADO (Era 240px) */
+            height: 320px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+            transition: all 0.3s ease;
+        }
+        
+        .mascote-wrapper:hover .mascote-img {
+            transform: scale(1.05) rotate(4deg);
+        }
+
+        .chat-bubble {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            border-bottom-left-radius: 4px;
+            padding: 15px 22px;
+            max-width: 250px;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: -10px; /* Aproximado mais do mascote */
+            margin-left: 15px;
+            position: relative;
+            font-weight: 600;
+            animation: floatBubble 3s ease-in-out infinite;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            z-index: 2;
+        }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* SEÇÕES DO SITE */
+        .section {
+            margin-bottom: 50px;
+            padding: 40px;
+            background: var(--bg-main);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-blue);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-tsunade);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+
+        /* COMPARADOR ANTES E DEPOIS */
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 380px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            border: 4px solid var(--card-bg);
+        }
+
+        .comparison-slider .image-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://lh3.googleusercontent.com/pw/AP1GczOLUbzm-77t_hc6pQWftYqAFyl_L285h3eEjdHCA1n6Lj63hKPqDC-2R3LteCg4uigmRI6kgNIpOsCUmBEquZJwSLACmF_rQYMCGaWzlaJ_fUIGee4DuMDBIdObBJTDntA_SmhVjW1C0Gfjg1baq25A=w1211-h684-s-no-gm?authuser=0');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .comparison-slider .image-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background-image: url('https://lh3.googleusercontent.com/pw/AP1GczPr0hxE7fyO8wxjTU244AToOFGZQ3XgyV685A_P_ESa-X4otamdnIs2sgflc4-HSehirIW7DXO3UqrcsbgunCfWauAgAYtaHvtEwnE3TWx9FrRmqkqq0IFSPJcs6kxjFIp7H5-Mjqf8gtYhy79JM6ze=w1211-h684-s-no-gm?authuser=0');
+            background-size: cover;
+            background-position: left center;
+            border-right: 4px solid #fff;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        .badge {
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .slider-input {
+            position: absolute;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 10;
+            margin: 0;
+        }
+
+        .faq details {
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .faq details[open] {
+            border-color: var(--accent-sakura);
+            box-shadow: var(--shadow-sm);
+        }
+        .faq summary { font-weight: 700; font-size: 1.15rem; cursor: pointer; outline: none; }
+        .faq p { margin-top: 12px; color: var(--text-muted); line-height: 1.6; }
+
+        /* === BOTOÕES SOCIAIS FLUTUANTES (WHATSAPP E INSTAGRAM) === */
+        .floating-social-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column; /* Empilha os botões */
+            gap: 15px; /* Espaço entre Instagram e WhatsApp */
+            z-index: 999;
+        }
+
+        .floating-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+        .floating-btn:hover { 
+            transform: scale(1.1) rotate(8deg); 
+        }
+
+        /* Botão Instagram */
+        .btn-insta {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 8px 25px rgba(220, 39, 67, 0.4);
+        }
+
+        /* Botão WhatsApp */
+        .btn-wpp {
+            background: #25d366;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .portal-container { padding: 25px; }
+            .stats { gap: 30px; }
+            
+            /* Mascote proporcionalmente grande para mobile também */
+            .mascote-img { width: 200px; height: 200px; }
+            .chat-bubble { max-width: 180px; font-size: 0.85rem; padding: 10px 15px; margin-bottom: 0px; }
+            
+            /* Diminui um pouco os botões sociais no mobile */
+            .floating-social-container { right: 20px; bottom: 20px; gap: 12px; }
+            .floating-btn { width: 55px; height: 55px; }
+            .floating-btn svg { width: 25px; height: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sistema de Chakra -->
+<div class="chakra-container">
+    <div class="chakra-bar" id="chakraBar"></div>
+</div>
+
+<!-- Mascote Flutuante Canto Inferior Esquerdo (Tamanho Aumentado) -->
+<div class="mascote-container">
+    <div class="chat-bubble">
+        <span id="msg-ninja">Clique em mim para treinar seu sorriso! 🥷✨</span>
+    </div>
+    <div class="mascote-wrapper" onclick="interagirMascote()">
+         <img id="mascote" src="https://lh3.googleusercontent.com/pw/AP1GczN9NiyJxjFHa7gT_HmnrDgAGiG-hY8BWKqQXXTALVoVWVEzrjWQSmS8owxx8ic093T6S3BjHNv1WeIE41Lce4-qE9PIS1G5cUDO2NH5Pz60lcN-QCkxCJVxGC7S7z0R-T0zv0d96YnbskZ9HgFlIaGr=w676-h369-s-no-gm?authuser=0" 
+         alt="Mascote Ninja Byakugou" class="mascote-img">
+    </div>
+</div>
+
+<!-- Contêiner Flutuante Redes Sociais (Instagram em cima, Wpp embaixo) -->
+<div class="floating-social-container">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/amaodonto/" target="_blank" class="floating-btn btn-insta" aria-label="Acesse nosso Instagram">
+        <svg width="30" height="30" fill="white" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+    </a>
+    <!-- WhatsApp c/ número 82 3215-2500 -->
+    <a href="https://wa.me/558232152500" target="_blank" class="floating-btn btn-wpp" aria-label="Fale conosco no WhatsApp">
+        <svg width="30" height="30" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-3.559c1.649.979 3.26 1.492 4.805 1.493 5.448 0 9.877-4.417 9.88-9.864 0-2.639-1.027-5.119-2.891-6.983-1.865-1.864-4.348-2.89-6.99-2.891-5.452 0-9.881 4.417-9.885 9.865-.001 1.745.481 3.449 1.393 4.954l-.98 3.578 3.668-.962zm10.841-4.805c-.296-.149-1.756-.868-2.029-.967-.272-.099-.47-.149-.667.149-.198.297-.766.967-.94 1.165-.173.198-.346.223-.642.074-.296-.149-1.253-.462-2.386-1.472-.882-.787-1.478-1.759-1.65-2.056-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.15-.174.2-.298.3-.496.1-.198.05-.371-.025-.521-.075-.149-.667-1.611-.913-2.206-.24-.579-.485-.501-.667-.51l-.57-.01c-.197 0-.518.074-.79.371-.271.297-1.038 1.016-1.038 2.479 0 1.462 1.063 2.875 1.211 3.074.149.198 2.092 3.2 5.07 4.487.708.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+    </a>
+</div>
+
+<div class="portal-container">
+    <div class="header">
+        <img src="https://lh3.googleusercontent.com/pw/AP1GczMyBG9phbbGh4ag8J_v8YKIa6vPkm8VZnQTNQs9X1FpSJi3IDyOY3yEC1d409h0MNfnks1M4xJ61ZN8-SounHvN9lhXTgSDkl_XAUupqX7ccv76x8iV_NcRTV2XsgiAV-EVy8ywRx4JUEPuNy0zurSd=w1254-h684-s-no-gm?authuser=0" 
+             alt="Clínica Byakugou" class="logo-img">
+        <button id="themeToggleBtn" class="btn-toggle" onclick="toggleTheme()">🌙 Modo Escuro</button>
+    </div>
+
+    <h1>Sobre a Clínica Byakugou</h1>
+    <p class="subtitle">Odontologia de Excelência com Espírito Ninja</p>
+
+    <div class="section">
+        <h2>Nossa Missão</h2>
+        <p style="font-size: 1.2rem; line-height: 1.9; text-align: center; color: var(--text-muted); max-width: 900px; margin: 0 auto 30px;">
+            Combinamos a precisão cirúrgica e o controle das técnicas ninjas com a tecnologia odontológica mais avançada do mundo. 
+            Nosso compromisso fundamental é restaurar seu bem-estar, moldando sorrisos saudáveis e imbatíveis com acolhimento absoluto.
+        </p>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">15k+</div>
+                <div>Sorrisos Transformados</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div>Taxa de Satisfação</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div>Anos de Excelência</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 style="text-align: center;">Transformação Real: Selo de Renovação Visual</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 25px;">Arraste para os lados para comparar os resultados reais dos nossos tratamentos.</p>
+        
+        <div class="comparison-slider">
+            <div class="image-after"><span class="badge">Depois ✨</span></div>
+            <div class="image-before" id="sliderBefore"><span class="badge">Antes 🦷</span></div>
+            <input type="range" min="0" max="100" value="50" class="slider-input" oninput="slideTransform(this.value)" aria-label="Mudar visualização de antes e depois">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Corpo Clínico</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Dra. Tsunade</h3>
+                <p><strong>Diretora Clínica • Cirurgia Oral e Regenerativa</strong></p>
+                <p style="color: var(--text-muted); line-height: 1.6;">Líder máxima em reabilitações complexas, enxertos ósseos estruturais e terapias de regeneração tecidual acelerada.</p>
+            </div>
+            <div class="card">
+                <h3>Dra. Sakura Haruno</h3>
+                <p><strong>Odontologia Estética e Preventiva</strong></p>
+                <p style="color: var(--text-muted); line-height: 1.6;">Referência em lentes de contato cerâmicas, harmonização do sorriso e micro-odontologia minimamente invasiva.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Nossos Diferenciais</h2>
+        <div class="grid">
+            <div class="card"><h3>🔬 Alta Tecnologia</h3><p style="color: var(--text-muted);">Sistemas de sedação consciente e mapeamento digital guiado por IA.</p></div>
+            <div class="card"><h3>🦊 Cuidado Humanizado</h3><p style="color: var(--text-muted);">Atendimento empático projetado para eliminar totalmente o medo de dentista.</p></div>
+            <div class="card"><h3>🛡️ Biossegurança Total</h3><p style="color: var(--text-muted);">Protocolos internacionais rígidos de esterilização e purificação laboratorial.</p></div>
+            <div class="card"><h3>🦅 Parceria Global</h3><p style="color: var(--text-muted);">Estudos de cooperação e intercâmbio de conhecimento com a Mayo Clinic.</p></div>
+        </div>
+    </div>
+
+    <div class="section faq">
+        <h2>Perguntas Frequentes</h2>
+        <details><summary>Como agendar minha consulta?</summary><p>Você pode utilizar o botão flutuante de suporte rápido aqui na página para falar diretamente via WhatsApp com nossa recepção ou preencher a triagem inteligente.</p></details>
+        <details><summary>Os tratamentos possuem garantia?</summary><p>Sim, trabalhamos com materiais de padrão ouro internacional com rastreabilidade estrutural e garantia estendida para implantes e próteses.</p></details>
+        <details><summary>Vocês atendem planos odontológicos?</summary><p>Atendemos na modalidade de livre escolha por reembolso assistido, onde ajudamos você com toda a documentação necessária para restituição integral ou parcial.</p></details>
+    </div>
+
+    <div class="footer">
+        <p><strong>CLÍNICA BYAKUGOU</strong> • © 2026 • Inspirados no Legado de Konoha</p>
+        <a href="index.html" style="color: var(--accent-blue); margin-top: 15px; display: inline-block; text-decoration: none; font-weight: 600;">← Voltar ao Portal Inicial</a>
+    </div>
+</div>
+
+<script>
+    // --- LISTA DE MASCOTES E DICAS ---
+    const mascotesData = [
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczN9NiyJxjFHa7gT_HmnrDgAGiG-hY8BWKqQXXTALVoVWVEzrjWQSmS8owxx8ic093T6S3BjHNv1WeIE41Lce4-qE9PIS1G5cUDO2NH5Pz60lcN-QCkxCJVxGC7S7z0R-T0zv0d96YnbskZ9HgFlIaGr=w676-h369-s-no-gm?authuser=0",
+            dica: "Bandana do Fogo ajustada! 🔥 Escove os dentes após as refeições!"
+        },
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczOrU9XeH035CUMT4RNQUJVP2lbyYwA8EBA1N7yjhMl2e8VHprG9A1TUlICHwDK5ckDRdA5r_aiknAsfsSAss2QYtX0JLzo7jIlaDmB7E_KhO33oynhk2H6eQjyWCillH_KHxpKHsbqTycfNHRfCuM0n=w676-h369-s-no-gm?authuser=0",
+            dica: "Chakra restaurador ativado! O uso do fio dental limpa onde a escova não chega. 🦷"
+        },
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczPgbsdGq4CCf1kw7p2EOu0cuBrlEVh-l92TA3dzkZ-3OXZ-GwL4YoKmn6MEMq8OfQyjDeUmcgPhLYehLRT0S5fR1qYKPFfKXuZi8fm8bBlVl4y2-9VND8RmE7OTgHUuiUuH_Qfc2_p2NPXElPDb8Zhz=w676-h369-s-no-gm?authuser=0",
+            dica: "Jutsu Secreto de Proteção Bucal: Evite o excesso de açúcar na sua rotina ninja!"
+        },
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczP-Xefi5u84FnAbX5vekrdDwzlhpPZLxUniaSJAoMk1obRQswa5wZmaXl4m8TyiR0qi2IDfDtQcgQ73DRk5yWQxiUtGRVHgO7ZuEg5YaZOKU9_MkVxG8St3ajt8qK7Tfb8GJyoqQl_nrVdiQ5brLKW-=w676-h369-s-no-gm?authuser=0",
+            dica: "Sabia que trocar sua escova a cada 3 meses mantém seu poder de limpeza ao máximo? ⚡"
+        },
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczNZRI6klBAFHTw69aQxigUz1GrbV-5Sc1mph7lrvO75fq2h02G0SeXC_6dPJn9C3590-DXJ343Tjb0xR0AOmjjS0rfBUUwdFqueoEIIQZB_WJikQaxzMWViQ872bpKBx5pd6jO_kxisVP89nbXGnCrs=w676-h369-s-no-gm?authuser=0",
+            dica: "Um verdadeiro Shinobi foca na prevenção. Agende sua limpeza semestral! 📋"
+        },
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczMTR2Jcj2g_zA_hfwsVXPC6ARBMh6NWGWxP9sGslPzrbCVqK9JE_L_zMaCwFRbBuLmCHH6k7W76EaayZhl7vpp_2cEqsrHfw8dHNdpFb82G-drTPsIrt36I1KIp6yHFWoOjPHZaT0dC53BHzofEXkQs=w676-h369-s-no-gm?authuser=0",
+            dica: "Selo de qualidade da Folha! Use sempre creme dental com flúor para fortalecer seu esmalte. ✨"
+        },
+        {
+            src: "https://lh3.googleusercontent.com/pw/AP1GczO0VmKMEfbYkqiJ99fL_jg8GaTHnfPem-ti7llOia_scrM1J-ZRCPdj6XJAIBaEt3XpFXA_nET4TY5PnWZx6IRia59b3Vt2D_LIajQiC1U7roNjGYsUqz5f8QGcB5SxJbMwCeWcA9l-LmvXahWPPCkJ=w676-h369-s-no-gm?authuser=0",
+            dica: "<strong>💥 JUTSU DE LIBERAÇÃO DO SELO BYAKUGOU!</strong> Energia de cura máxima ativada em toda a clínica!"
+        }
+    ];
+
+    let cliqueMascoteCount = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        mascotesData.forEach(m => {
+            const img = new Image();
+            img.src = m.src;
+        });
+    });
+
+    function interagirMascote() {
+        cliqueMascoteCount++;
+        const index = cliqueMascoteCount % mascotesData.length;
+        const mascote = document.getElementById('mascote');
+        const msg = document.getElementById('msg-ninja');
+        
+        mascote.src = mascotesData[index].src;
+        msg.innerHTML = mascotesData[index].dica;
+
+        mascote.style.transform = "scale(1.1) translateY(-10px) rotate(5deg)";
+        setTimeout(() => mascote.style.transform = "", 300);
+
+        if (index === 6) {
+            document.body.classList.add('byakugou-active');
+            mascote.style.filter = "drop-shadow(0 0 25px #a855f7) invert(0.1)";
+        } else {
+            document.body.classList.remove('byakugou-active');
+            mascote.style.filter = "drop-shadow(0 15px 25px rgba(0,0,0,0.15))";
+        }
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-theme');
+        const btn = document.getElementById('themeToggleBtn');
+        const isDark = document.body.classList.contains('dark-theme');
+        btn.textContent = isDark ? "☀ Modo Claro" : "🌙 Modo Escuro";
+        localStorage.setItem('byakugou_theme', isDark ? 'dark' : 'light');
+    }
+
+    function slideTransform(valor) {
+        document.getElementById('sliderBefore').style.width = valor + '%';
+    }
+
+    window.addEventListener('scroll', () => {
+        const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (totalScroll > 0) {
+            const scrollPercent = (window.pageYOffset / totalScroll) * 100;
+            document.getElementById('chakraBar').style.width = scrollPercent + '%';
+        }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    window.onload = () => {
+        if (localStorage.getItem('byakugou_theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            document.getElementById('themeToggleBtn').textContent = "☀ Modo Claro";
+        }
+        document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos Odontológicos - Clínica Byakugou</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Variáveis de Tema */
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent-tsunade: #e11d48;
+            --accent-sakura: #059669;
+            --accent-blue: #2563eb;
+            --accent-gold: #f59e0b;
+            --bg-main: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode */
+        body.dark-theme {
+            --primary: #cbd5e1;
+            --primary-light: #94a3b8;
+            --accent-tsunade: #fb7185;
+            --accent-sakura: #34d399;
+            --accent-blue: #60a5fa;
+            --accent-gold: #fbbf24;
+            --bg-main: #0f172a;
+            --bg-secondary: #1e293b;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Reset e Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-main); color: var(--text-main); transition: var(--transition); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Animações Globais */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
+
+        /* Scroll Reveal Utility */
+        .reveal { opacity: 0; transform: translateY(50px); transition: 0.8s all ease-in-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Header */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: var(--card-bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); }
+        .logo { font-size: 24px; font-weight: 800; color: var(--accent-sakura); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 20px; }
+        .btn-theme { background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-main); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .btn-theme:hover { transform: scale(1.05); }
+
+        /* Hero Section Premium */
+        .hero { position: relative; padding: 100px 5%; text-align: center; overflow: hidden; background: linear-gradient(135deg, var(--bg-main) 0%, var(--bg-secondary) 100%); }
+        .hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-sakura) 0%, transparent 70%); top: -200px; left: -200px; opacity: 0.1; border-radius: 50%; }
+        .hero::after { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%); bottom: -150px; right: -150px; opacity: 0.1; border-radius: 50%; }
+        .hero-content { position: relative; z-index: 10; max-width: 800px; margin: 0 auto; animation: fadeInDown 1s ease-out; }
+        .hero-tag { background: rgba(5, 150, 105, 0.1); color: var(--accent-sakura); padding: 8px 16px; border-radius: 30px; font-size: 14px; font-weight: 700; display: inline-block; margin-bottom: 20px; border: 1px solid rgba(5, 150, 105, 0.3); }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px; }
+        .btn-primary { background: var(--accent-tsunade); color: white; padding: 16px 32px; border-radius: 30px; font-size: 1.1rem; font-weight: bold; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); border: none; cursor: pointer; animation: pulseGlow 2s infinite; }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 25px rgba(225, 29, 72, 0.3); }
+
+        /* Contadores Animados */
+        .stats-container { display: flex; justify-content: center; gap: 40px; padding: 40px 5%; flex-wrap: wrap; background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .stat-box { text-align: center; }
+        .stat-box i { font-size: 2rem; color: var(--accent-sakura); margin-bottom: 10px; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--text-main); }
+        .stat-label { font-size: 1rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Planos (Cards 3D) */
+        .plans-section { padding: 80px 5%; text-align: center; }
+        .section-title { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-subtitle { color: var(--text-muted); margin-bottom: 50px; font-size: 1.1rem; }
+        
+        .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; perspective: 1000px; }
+        
+        .plan-card { background: var(--card-bg); border-radius: 24px; padding: 40px 30px; border: 1px solid var(--border); box-shadow: var(--shadow-lg); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease; position: relative; display: flex; flex-direction: column; transform-style: preserve-3d; }
+        .plan-card:hover { transform: translateY(-10px) rotateX(5deg) rotateY(-5deg); box-shadow: var(--shadow-3d); border-color: var(--accent-blue); z-index: 10; }
+        
+        .plan-card.premium { border: 2px solid var(--accent-gold); transform: scale(1.05); }
+        .plan-card.premium:hover { transform: scale(1.05) translateY(-10px) rotateX(5deg) rotateY(-5deg); box-shadow: 0 25px 50px rgba(245, 158, 11, 0.2); }
+        .badge-premium { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent-gold); color: white; padding: 6px 20px; border-radius: 20px; font-weight: bold; font-size: 12px; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4); }
+
+        .plan-icon { font-size: 3rem; margin-bottom: 20px; animation: float 6s infinite ease-in-out; }
+        .plan-card:nth-child(1) .plan-icon { color: var(--accent-sakura); }
+        .plan-card:nth-child(2) .plan-icon { color: var(--accent-blue); }
+        .plan-card:nth-child(3) .plan-icon { color: var(--accent-gold); animation-delay: 1s; }
+
+        .plan-name { font-size: 1.8rem; font-weight: 800; margin-bottom: 5px; }
+        .plan-price { font-size: 2.5rem; font-weight: 800; margin: 15px 0; color: var(--accent-tsunade); }
+        .plan-price span { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
+        
+        .plan-features { list-style: none; margin: 20px 0 30px; text-align: left; flex-grow: 1; }
+        .plan-features li { padding: 10px 0; border-bottom: 1px dashed var(--border); color: var(--text-main); font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+        .plan-features li i { color: var(--accent-sakura); }
+        
+        .btn-plan { width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: var(--transition); text-align: center; border: 2px solid transparent; }
+        .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(37, 99, 235, 0.05); }
+        .btn-solid { background: var(--accent-gold); color: white; }
+        .btn-solid:hover { background: #d97706; transform: translateY(-2px); }
+
+        /* Comparador de Planos */
+        .compare-section { padding: 60px 5%; background: var(--bg-secondary); }
+        .table-container { max-width: 1000px; margin: 0 auto; overflow-x: auto; background: var(--card-bg); border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 20px; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg-main); font-weight: 800; color: var(--text-main); position: sticky; top: 0; }
+        tr:last-child td { border-bottom: none; }
+        td i.fa-check { color: var(--accent-sakura); font-size: 1.2rem; }
+        td i.fa-xmark { color: var(--text-muted); opacity: 0.3; }
+        tr:hover td { background: rgba(0,0,0,0.02); }
+        body.dark-theme tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* Calculadora de Economia */
+        .calculator-section { padding: 80px 5%; display: flex; justify-content: center; }
+        .calc-card { background: var(--card-bg); border-radius: 30px; padding: 50px; max-width: 800px; width: 100%; border: 1px solid var(--border); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+        .calc-card::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 6px; background: linear-gradient(to bottom, var(--accent-sakura), var(--accent-blue)); }
+        .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--text-muted); }
+        .input-group input[type="range"] { width: 100%; accent-color: var(--accent-blue); }
+        .range-value { font-size: 2rem; font-weight: 800; color: var(--accent-blue); margin-top: 10px; display: block; }
+        
+        .result-box { background: var(--bg-main); padding: 30px; border-radius: 20px; text-align: center; border: 2px dashed var(--border); }
+        .result-box h4 { color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
+        .savings-amount { font-size: 3rem; font-weight: 900; color: var(--accent-sakura); margin-bottom: 10px; animation: pulseGlow 2s infinite; border-radius: 10px; }
+        .recommended-plan { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
+
+        /* FAQ Animado */
+        .faq-section { padding: 80px 5%; max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 15px; overflow: hidden; transition: var(--transition); }
+        .faq-item.active { border-color: var(--accent-sakura); box-shadow: var(--shadow-sm); }
+        .faq-question { padding: 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: var(--text-main); }
+        .faq-question i { transition: transform 0.3s; color: var(--accent-sakura); }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; color: var(--text-muted); line-height: 1.6; }
+        .faq-item.active .faq-answer { padding: 0 20px 20px 20px; max-height: 300px; }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; text-align: center; padding: 30px; margin-top: 50px; }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        /* CSS do Popup/Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-3d);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; 
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .close-modal:hover {
+            color: var(--accent-tsunade);
+            transform: scale(1.1);
+        }
+        .modal-icon {
+            font-size: 3rem;
+            color: var(--accent-sakura);
+            margin-bottom: 20px;
+        }
+        #modalPlanTitle {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+        .modal-desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-tooth"></i> Byakugou
+        </div>
+        <div class="nav-links">
+            <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Escuro</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag"><i class="fa-solid fa-shield-halved"></i> Proteção Ninja para seu Sorriso</div>
+            <h1>Sorria com Confiança. Planos Odontológicos Premium.</h1>
+            <p>Descubra o plano perfeito para você e sua família com a excelência em saúde da Clínica Byakugou. Cobertura completa, sem carência para emergências.</p>
+            <button class="btn-primary" onclick="scrollToPlans()">
+                Ver Planos Disponíveis <i class="fa-solid fa-arrow-down"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Contadores -->
+    <section class="stats-container reveal">
+        <div class="stat-box">
+            <i class="fa-solid fa-users"></i>
+            <div class="stat-number" data-target="15420">0</div>
+            <div class="stat-label">Sorrisos</div>
+        </div>
+        <div class="stat-box">
+            <i class="fa-solid fa-face-smile-beam"></i>
+            <div class="stat-number" data-target="98">0</div>
+            <div class="stat-label">% Satisfação</div>
+        </div>
+        <div class="stat-box">
+            <i class="fa-solid fa-hospital"></i>
+            <div class="stat-number" data-target="24">0</div>
+            <div class="stat-label">Horas de Urgência</div>
+        </div>
+    </section>
+
+    <!-- Cards 3D -->
+    <section class="plans-section" id="planos">
+        <h2 class="section-title reveal">Escolha seu Nível Ninja</h2>
+        <p class="section-subtitle reveal">Planos sob medida para cada necessidade.</p>
+        
+        <div class="plans-grid">
+            <!-- Plano Genin -->
+            <div class="plan-card reveal" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <i class="fa-solid fa-leaf plan-icon"></i>
+                <h3 class="plan-name">Genin</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Prevenção Básica</p>
+                <div class="plan-price">R$ 49<span>/mês</span></div>
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> Consultas e Diagnósticos</li>
+                    <li><i class="fa-solid fa-check"></i> Limpeza e Prevenção</li>
+                    <li><i class="fa-solid fa-check"></i> Restaurações Simples</li>
+                    <li><i class="fa-solid fa-check"></i> Urgência 24h</li>
+                </ul>
+                <button class="btn-plan btn-outline" onclick="openModal('Genin')">Assinar Genin</button>
+            </div>
+
+            <!-- Plano Jounin -->
+            <div class="plan-card premium reveal" style="transition-delay: 0.2s;" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <div class="badge-premium">MAIS ESCOLHIDO</div>
+                <i class="fa-solid fa-bolt plan-icon"></i>
+                <h3 class="plan-name">Jounin</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Ortodontia & Estética</p>
+                <div class="plan-price" style="color: var(--accent-gold);">R$ 129<span>/mês</span></div>
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> <strong>Tudo do Genin</strong></li>
+                    <li><i class="fa-solid fa-check"></i> Aparelho Ortodôntico (Instalação)</li>
+                    <li><i class="fa-solid fa-check"></i> Clareamento a Laser (1x/ano)</li>
+                    <li><i class="fa-solid fa-check"></i> Cirurgias Sisos</li>
+                    <li><i class="fa-solid fa-check"></i> Canal e Tratamentos Gengivais</li>
+                </ul>
+                <button class="btn-plan btn-solid" onclick="openModal('Jounin')">Assinar Jounin</button>
+            </div>
+
+            <!-- Plano Hokage -->
+            <div class="plan-card reveal" style="transition-delay: 0.4s;" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <i class="fa-solid fa-crown plan-icon"></i>
+                <h3 class="plan-name">Hokage</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Cobertura Total Premium</p>
+                <div class="plan-price">R$ 299<span>/mês</span></div>
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> <strong>Tudo do Jounin</strong></li>
+                    <li><i class="fa-solid fa-check"></i> Implantes Odontológicos</li>
+                    <li><i class="fa-solid fa-check"></i> Próteses em Porcelana</li>
+                    <li><i class="fa-solid fa-check"></i> Lentes de Contato Dental</li>
+                    <li><i class="fa-solid fa-check"></i> Atendimento VIP em Casa</li>
+                </ul>
+                <button class="btn-plan btn-outline" onclick="openModal('Hokage')">Assinar Hokage</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparador -->
+    <section class="compare-section reveal">
+        <h2 class="section-title text-center" style="text-align: center; margin-bottom: 40px;">Comparativo Detalhado</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Procedimentos</th>
+                        <th>Genin</th>
+                        <th>Jounin</th>
+                        <th>Hokage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Emergência 24h</td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                        <td><i class="fa-solid fa-check"></i> VIP</td>
+                    </tr>
+                    <tr>
+                        <td>Limpeza e Aplicação de Flúor</td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Aparelho Ortodôntico (Manutenção)</td>
+                        <td><i class="fa-solid fa-xmark"></i></td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                        <td><i class="fa-solid fa-check"></i> </td>
+                    </tr>
+                    <tr>
+                        <td>Clareamento Dental</td>
+                        <td><i class="fa-solid fa-xmark"></i></td>
+                        <td><i class="fa-solid fa-check"></i> (1x ano)</td>
+                        <td><i class="fa-solid fa-check"></i> Ilimitado</td>
+                    </tr>
+                    <tr>
+                        <td>Implantes e Próteses</td>
+                        <td><i class="fa-solid fa-xmark"></i></td>
+                        <td><i class="fa-solid fa-xmark"></i></td>
+                        <td><i class="fa-solid fa-check"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Calculadora -->
+    <section class="calculator-section reveal">
+        <div class="calc-card">
+            <h2 class="section-title" style="margin-bottom: 30px;"><i class="fa-solid fa-calculator" style="color: var(--accent-blue);"></i> Calcule sua Economia</h2>
+            <div class="calc-grid">
+                <div>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Use a barra abaixo para estimar quanto você gasta por ano em consultas particulares (limpezas, emergências, raio-x).</p>
+                    <div class="input-group">
+                        <label>Gasto Anual Particular Estimado</label>
+                        <input type="range" id="gastoRange" min="200" max="5000" step="100" value="1500" oninput="calcularEconomia()">
+                        <span class="range-value">R$ <span id="gastoValor">1.500</span></span>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h4>Sua Economia Anual com Plano Jounin</h4>
+                    <div class="savings-amount" id="economiaValor">R$ 0</div>
+                    <div class="recommended-plan">Investimento Jounin: R$ 1.548/ano</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">*Comparação baseada em tabela média regional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section reveal">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Dúvidas Frequentes</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Existe carência para utilizar o plano? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Para urgências e emergências, a liberação é de apenas 24 horas. Para consultas, prevenção e odontopediatria, o prazo é de 30 dias. Próteses e implantes (Plano Hokage) possuem carência de 180 dias.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Posso incluir dependentes? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Sim! Você pode incluir cônjuge, filhos, enteados e até mesmo pais e sogros. Cada dependente adicionado recebe 15% de desconto no valor da mensalidade do plano escolhido.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Onde posso ser atendido? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Todos os nossos planos dão acesso total à Sede Principal da Clínica Byakugou, bem como à nossa rede credenciada de Ninjas Médicos espalhados por todo o território nacional.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 10px;"><i class="fa-solid fa-tooth"></i> Clínica Byakugou</div>
+        <p>Desenvolvido para excelência em saúde bucal © 2026</p>
+    </footer>
+
+    <!-- HTML DO MODAL DE PLANOS -->
+    <div id="planModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></span>
+            <div class="modal-icon"><i class="fa-solid fa-shield-heart"></i></div>
+            <h3 id="modalPlanTitle">Plano Selecionado</h3>
+            <p class="modal-desc">Ótima escolha! Você está a um passo de proteger seu sorriso e o da sua família com o <strong>Plano <span id="modalPlanName"></span></strong>.</p>
+            <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="confirmarAssinatura()">
+                Continuar para Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Dark Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const btn = document.getElementById('themeBtn');
+            const isDark = document.body.classList.contains('dark-theme');
+            btn.innerHTML = isDark ? '☀️ Claro' : '🌙 Escuro';
+            localStorage.setItem('byakugou_planos_theme', isDark ? 'dark' : 'light');
+        }
+
+        // Init Theme
+        window.onload = () => {
+            if(localStorage.getItem('byakugou_planos_theme') === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.getElementById('themeBtn').innerHTML = '☀️ Claro';
+            }
+            calcularEconomia();
+            startCounters();
+        };
+
+        // 2. Scroll to Plans
+        function scrollToPlans() {
+            document.getElementById('planos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // 4. 3D Card Tilt Effect
+        function tiltCard(event, element) {
+            const rect = element.getBoundingClientRect();
+            const x = event.clientX - rect.left; 
+            const y = event.clientY - rect.top; 
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -10; // Max 10 deg
+            const rotateY = ((x - centerX) / centerX) * 10;
+            element.style.transform = `perspective(1000px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+        function resetTilt(element) {
+            element.style.transform = `perspective(1000px) scale(1) rotateX(0deg) rotateY(0deg)`;
+            if(element.classList.contains('premium')) {
+                element.style.transform = `scale(1.05)`; // manter destaque do premium
+            }
+        }
+
+        // 5. Calculadora de Economia
+        function calcularEconomia() {
+            const gasto = parseInt(document.getElementById('gastoRange').value);
+            document.getElementById('gastoValor').innerText = gasto.toLocaleString('pt-BR');
+            
+            const custoPlanoJouninAnual = 129 * 12; // 1548
+            let economia = gasto - custoPlanoJouninAnual;
+            
+            const resBox = document.getElementById('economiaValor');
+            if(economia > 0) {
+                resBox.innerText = `R$ ${economia.toLocaleString('pt-BR')}`;
+                resBox.style.color = 'var(--accent-sakura)';
+            } else {
+                resBox.innerText = `Cobertura e Paz de Espírito`;
+                resBox.style.fontSize = '1.8rem';
+                resBox.style.color = 'var(--accent-blue)';
+            }
+        }
+
+        // 6. FAQ Accordion
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            // Fecha os outros
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                if(faq !== item) faq.classList.remove('active');
+            });
+            item.classList.toggle('active');
+        }
+
+        // 7. Animated Counters
+        function startCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200; 
+
+            counters.forEach(counter => {
+                const animate = () => {
+                    const value = +counter.getAttribute('data-target');
+                    const data = +counter.innerText.replace(/\./g, '');
+                    const time = value / speed;
+                    if (data < value) {
+                        counter.innerText = Math.ceil(data + time).toLocaleString('pt-BR');
+                        setTimeout(animate, 10);
+                    } else {
+                        counter.innerText = value.toLocaleString('pt-BR');
+                        if(value === 98) counter.innerText += '%'; // Append % if it's satisfaction
+                    }
+                }
+                animate();
+            });
+        }
+
+        // 8. Funções do Popup (Modal)
+        function openModal(nomePlano) {
+            // Atualiza os textos do modal dinamicamente
+            document.getElementById('modalPlanTitle').innerText = `Plano ${nomePlano}`;
+            document.getElementById('modalPlanName').innerText = nomePlano;
+            
+            const modal = document.getElementById('planModal');
+            modal.style.display = 'flex';
+            
+            // Timeout pequeno para garantir que a transição CSS funcione
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('planModal');
+            modal.classList.remove('active');
+            
+            // Aguarda o fim da transição de opacidade para esconder o elemento
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        // Fechar modal ao clicar fora da caixa branca
+        window.onclick = function(event) {
+            const modal = document.getElementById('planModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Botão de confirmar do Modal
+        function confirmarAssinatura() {
+            const plano = document.getElementById('modalPlanName').innerText;
+            alert(`Redirecionando para a página de pagamento do Plano ${plano}...`);
+            closeModal();
+        }
+
+    </script>
+</body>
+</html>
